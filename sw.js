@@ -1,5 +1,5 @@
 /* Rechenhelden service worker: makes the app work offline */
-const CACHE = "rechenhelden-v1";
+const CACHE = "rechenhelden-v2";
 const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png"];
 
 self.addEventListener("install", e => {

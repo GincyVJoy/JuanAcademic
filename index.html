@@ -215,6 +215,101 @@ button:focus-visible{outline:4px solid var(--blue); outline-offset:2px}
 .stp{display:flex; gap:6px; justify-content:center}
 .stp .mini{min-width:52px; font-size:1.2rem}
 @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+/* ===== Klassenarbeit-Training ===== */
+.wgrid{display:grid; gap:12px; margin:10px 0 12px}
+.wt{background:var(--card); border-radius:20px; box-shadow:0 5px 0 var(--shadow); padding:12px; display:flex; align-items:center; gap:10px; border-left:9px solid var(--c,var(--blue))}
+.wti{flex:1; display:flex; flex-direction:column; gap:1px; min-width:0}
+.wti .ic{font-size:1.7rem; line-height:1}
+.wti b{font-size:1.1rem; line-height:1.15}
+.wti .ex{color:var(--muted); font-size:.9rem; line-height:1.2}
+.wti .wst{font-size:1.05rem; letter-spacing:2px; color:var(--yellow)}
+.wti .wst .no{color:var(--line)}
+.wtb{display:flex; flex-direction:column; gap:6px}
+.wtb .mini{min-height:40px; padding:0 12px; font-size:.9rem; white-space:nowrap}
+.wcard{background:var(--card); border-radius:22px; padding:16px 10px; box-shadow:0 5px 0 var(--shadow); display:flex; flex-direction:column; align-items:center; gap:12px; min-height:190px; text-align:center; margin-bottom:6px}
+.ask{font-weight:600; font-size:1.2rem}
+.cap{font-size:1rem; color:var(--ink); margin-top:6px}
+.wrow{display:flex; gap:14px; justify-content:center; align-items:center; flex-wrap:wrap}
+.wc{min-width:52px; height:52px; padding:0 6px; border-radius:12px; border:3px solid var(--ink); background:var(--card); font:600 1.5rem "Fredoka",sans-serif; display:inline-flex; align-items:center; justify-content:center; font-variant-numeric:tabular-nums}
+.wc.blank{border-style:dashed; border-color:var(--blue); background:color-mix(in srgb,var(--blue) 10%,transparent)}
+.wc.foc{box-shadow:0 0 0 5px color-mix(in srgb,var(--blue) 35%,transparent); background:color-mix(in srgb,var(--blue) 22%,var(--card))}
+.wc.ok{border-color:var(--green); border-style:solid; color:var(--green)}
+.wc.bad{border-color:var(--red); color:var(--red); animation:shake .4s}
+.wc.rev{border-color:var(--orange); border-style:solid; color:var(--orange)}
+.wc.fixed{background:var(--bg)}
+/* dot pictures */
+.flash{min-height:150px; display:flex; align-items:center; justify-content:center; width:100%}
+.flash.off{opacity:.9}
+.bolt{font-size:4rem}
+.dice{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; width:140px; aspect-ratio:1; padding:12px; border-radius:20px; background:var(--card); border:4px solid var(--ink)}
+.dice i.d{border-radius:50%; background:var(--ink)}
+.five{display:grid; grid-template-columns:repeat(5,1fr); gap:6px; width:min(300px,88%); padding:10px; border:4px solid var(--ink); border-radius:14px; background:var(--card)}
+.five i{aspect-ratio:1; border-radius:50%; border:2px dashed var(--line)}
+.five i.d{border:0; background:var(--ink)}
+.five i.a{background:var(--blue)} .five i.b{background:var(--orange)}
+.pd{display:flex; flex-wrap:wrap; gap:5px; justify-content:center; align-items:center}
+.pd i{width:24px; height:24px; border-radius:50%; background:var(--ink)}
+.pd i.a{background:var(--blue)} .pd i.b{background:var(--orange)}
+.pd i.gap{width:12px; background:none}
+.pd i.ring{background:none; border:3px dashed var(--orange)}
+.pd i.x{background:var(--red)}
+/* number house */
+.house{width:min(300px,92%)}
+.roof{height:78px; background:var(--orange); clip-path:polygon(50% 0,100% 100%,0 100%); display:flex; align-items:flex-end; justify-content:center; padding-bottom:8px}
+.roof b{width:46px; height:46px; border-radius:50%; background:var(--card); border:3px solid var(--ink); display:flex; align-items:center; justify-content:center; font-size:1.5rem}
+.hbody{margin:-2px 8% 0; border:4px solid var(--ink); border-radius:0 0 10px 10px; background:var(--card); padding:2px}
+.hr{display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:2px 0}
+.hr .wc{min-width:0; width:100%; height:42px; font-size:1.3rem}
+/* hearts */
+.hearts{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; width:100%; padding:6px 12px}
+.heart{position:relative; aspect-ratio:1/.92; padding:0}
+.heart svg{width:100%; height:100%; overflow:visible}
+.heart path{fill:#FFC2D1; stroke:var(--ink); stroke-width:3}
+.heart text{font:700 25px "Fredoka",sans-serif; fill:#2B1B2F}
+.heart.sel path{fill:#FF4D79}
+.heart.bad path{stroke:var(--red); stroke-width:6; stroke-dasharray:6 4}
+.heart.miss path{stroke:var(--green); stroke-width:6; animation:pulse .7s infinite alternate}
+.heart.rev path{stroke:var(--green); stroke-width:6}
+.hfill{background:#FFE0E8; border:3px solid var(--ink); border-radius:18px; padding:6px 8px; display:flex; flex-direction:column; align-items:center; gap:2px}
+.hfill .hp{display:flex; gap:4px; align-items:center; font-weight:700}
+.hfill .wc{min-width:44px; height:44px}
+@keyframes pulse{to{transform:scale(1.1)}}
+/* split card */
+.zk{display:flex; gap:12px; align-items:center; justify-content:center; width:100%}
+.zk .five{width:min(200px,50%)}
+.zstar{position:relative; width:90px; height:90px; display:flex; align-items:center; justify-content:center}
+.zstar span{position:absolute; font-size:5.2rem; line-height:1; opacity:.85}
+.zstar b{position:relative; font-size:1.8rem}
+.zeq{display:flex; align-items:center; gap:10px; font-size:1.8rem; font-weight:700}
+/* compare */
+.vrow{display:flex; align-items:center; justify-content:center; gap:14px; font-size:3rem; font-weight:700}
+.vcirc{width:70px; height:70px; border-radius:50%; border:4px solid var(--ink); display:flex; align-items:center; justify-content:center; font-size:2.4rem; background:var(--card)}
+.vcirc.ok{border-color:var(--green); color:var(--green)} .vcirc.bad{border-color:var(--red); color:var(--red); animation:shake .4s}
+.signs{display:flex; gap:14px; justify-content:center; margin-top:4px}
+.sg{width:88px; height:88px; border-radius:50%; background:var(--card); box-shadow:0 5px 0 var(--shadow); font:700 2.6rem "Fredoka",sans-serif; border:4px solid transparent}
+.sg:active{transform:translateY(3px)}
+.cdots{display:flex; flex-direction:column; gap:6px; align-items:flex-start}
+.cdots .pd{justify-content:flex-start}
+/* grid positions */
+.rwrap{display:flex; flex-direction:column; align-items:center; gap:10px; width:100%}
+.rules{width:min(340px,96%); border:3px solid var(--ink); border-radius:14px; padding:8px 12px; text-align:left; font-size:1.05rem; line-height:1.5; background:var(--card)}
+.rules .hl{background:color-mix(in srgb,var(--orange) 40%,transparent); border-radius:6px}
+.pal{display:flex; gap:10px; justify-content:center; align-items:center}
+.pc{width:50px; height:50px; border-radius:50%; border:4px solid var(--ink); box-shadow:0 3px 0 var(--shadow)}
+.pc.on{outline:5px solid color-mix(in srgb,var(--blue) 45%,transparent); outline-offset:2px; transform:scale(1.1)}
+.pc.er{background:var(--card); font-size:1.4rem}
+.rgrid{display:grid; grid-template-columns:repeat(3,1fr); width:min(300px,90%); border:4px solid var(--ink); background:var(--card)}
+.rc{aspect-ratio:1; border:2px solid var(--ink); display:flex; align-items:center; justify-content:center; padding:2px}
+.rc small{font-size:.7rem; line-height:1.05; color:var(--ink); background:rgba(255,255,255,.7); border-radius:6px; padding:1px 3px}
+.rc.rbad{outline:5px solid var(--red); outline-offset:-5px}
+.rc.rrev{outline:5px dashed var(--green); outline-offset:-5px}
+/* sequences */
+.seq{display:flex; gap:6px; flex-wrap:wrap; justify-content:center; align-items:center}
+.seq .wc{min-width:48px}
+.arrows{font-size:1rem; color:var(--muted)}
+.big.alt2{background:var(--card); color:var(--ink); box-shadow:0 5px 0 var(--shadow); border:3px solid var(--line)}
+
+#bWork{border-top-color:var(--red)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -231,6 +326,7 @@ button:focus-visible{outline:4px solid var(--blue); outline-offset:2px}
   </div>
 
   <section id="vMenu">
+    <button class="learn" id="bWork"></button>
     <button class="learn" id="bLearn"></button>
     <button class="learn" id="bPlay"></button>
     <p class="lead" id="lead"></p>
@@ -253,6 +349,8 @@ button:focus-visible{outline:4px solid var(--blue); outline-offset:2px}
   </section>
 
   <section id="vRes" class="hidden"></section>
+
+  <section id="vWork" class="hidden"></section>
 
   <section id="vPlay" class="hidden">
     <div class="bar"><button class="back" id="pBack"></button></div>
@@ -565,7 +663,7 @@ function speakQ(){
 
 /* ---------- views ---------- */
 function show(v){
-  ["vMenu","vGame","vRes","vLearn","vLesson","vPlay"].forEach(id=>$("#"+id).classList.toggle("hidden",id!==v));
+  ["vMenu","vGame","vRes","vLearn","vLesson","vPlay","vWork"].forEach(id=>$("#"+id).classList.toggle("hidden",id!==v));
   window.scrollTo(0,0);
 }
 function starsHTML(n,total=3){
@@ -574,6 +672,8 @@ function starsHTML(n,total=3){
 }
 function renderMenu(){
   $("#lead").textContent=t().lead;
+  $("#bWork").innerHTML=`<span class="ic">📝</span><span><b>${X("Klassenarbeit-Training","Class test training")(L())}</b><br><span class="ex">${X("Blitzzahlen, Zahlenhäuser, verliebte Zahlen, <  =  > und mehr","Flash numbers, number houses, love numbers, < = > and more")(L())}</span></span>`;
+  $("#bWork").onclick=()=>wHub();
   $("#bLearn").innerHTML=`<span class="ic">📘</span><span><b>${t().learnTitle}</b><br><span class="ex">${t().learnSub}</span></span>`;
   $("#bLearn").onclick=()=>{ renderLearn(); show("vLearn"); };
   $("#bPlay").innerHTML=`<span class="ic">🧺</span><span><b>${X("Spielwiese","Playground")(L())}</b><br><span class="ex">${X("Lege Dinge in Körbe und probiere Plus selbst aus.","Put things in baskets and try plus yourself.")(L())}</span></span>`;
@@ -601,6 +701,7 @@ function renderChrome(){
   if(!$("#vLearn").classList.contains("hidden")) renderLearn();
   if(LS&&!$("#vLesson").classList.contains("hidden")) renderStep();
   if(!$("#vPlay").classList.contains("hidden")) renderPlay();
+  if(!$("#vWork").classList.contains("hidden")) wRefresh();
 }
 
 /* ---------- game ---------- */
@@ -1122,6 +1223,436 @@ function afterAlone(){
 }
 $("#lBack0").onclick=()=>{ renderMenu(); show("vMenu"); };
 $("#lBack1").onclick=()=>{ try{ speechSynthesis.cancel(); }catch(e){} renderLearn(); show("vLearn"); };
+
+/* ---------- Klassenarbeit-Training: the task formats from Juan's worksheet ---------- */
+const wl = (de,en) => X(de,en)(L());
+const wShuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const WT = [
+ {id:"blitz",ic:"⚡",c:"var(--orange)",de:"Blitzzahlen",en:"Flash numbers",sub:X("Punkte auf einen Blick sehen","See the dots at a glance")},
+ {id:"raum", ic:"🧭",c:"var(--blue)",  de:"Wo ist was?",en:"Where is it?",sub:X("Punkte im Gitter richtig setzen","Place dots on the grid")},
+ {id:"haus", ic:"🏠",c:"var(--green)", de:"Zahlenhäuser",en:"Number houses",sub:X("Welche Zahlen wohnen zusammen?","Which numbers live together?")},
+ {id:"herz", ic:"💞",c:"var(--red)",   de:"Verliebte Zahlen",en:"Love numbers",sub:X("Zusammen immer 10","Always 10 together")},
+ {id:"zerl", ic:"⭐",c:"var(--yellow)",de:"Zahlen zerlegen",en:"Splitting numbers",sub:X("Zwei Teile, eine Zahl","Two parts, one number")},
+ {id:"vergl",ic:"🐊",c:"var(--blue)",  de:"Größer, kleiner, gleich",en:"More, less, equal",sub:X("< = > richtig einsetzen","Choose < = >")},
+ {id:"reihe",ic:"🔢",c:"var(--green)", de:"Zahlenreihen",en:"Number rows",sub:X("Wie geht es weiter?","What comes next?")}
+];
+let W=null;
+const WA={};
+const wSet = h => { $("#vWork").innerHTML=h; };
+const wStars = id => stars["w-"+id]||0;
+const wMsg = (txt,cls) => { const m=$("#wmsg"); if(m){ m.textContent=txt; m.className="msg "+(cls||""); } };
+
+/* ---- picture helpers ---- */
+function dotsHTML(n,style,color){
+  if(style==="dice"){
+    const pos={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[n]||[];
+    let h='<div class="dice">'; for(let i=0;i<9;i++) h+=`<i${pos.includes(i)?' class="d"':""}></i>`; return h+"</div>";
+  }
+  let h='<div class="five">'; for(let i=0;i<10;i++) h+=`<i class="${i<n?"d"+(color?(i<5?" a":" b"):""):""}"></i>`; return h+"</div>";
+}
+const pairDots = (a,b) => `<div class="pd">${'<i class="a"></i>'.repeat(a)}<i class="gap"></i>${'<i class="b"></i>'.repeat(b)}</div>`;
+const ringDots = (a,n) => `<div class="pd">${'<i class="a"></i>'.repeat(a)}${'<i class="ring"></i>'.repeat(Math.max(0,n-a))}</div>`;
+function houseHTML(N,rows,cellFn){
+  return `<div class="house"><div class="roof"><b>${N}</b></div><div class="hbody">${rows.map((r,i)=>`<div class="hr">${cellFn(r,"l",i)}${cellFn(r,"r",i)}</div>`).join("")}</div></div>`;
+}
+const fixedCell = v => `<span class="wc fixed">${v}</span>`;
+function heartSVG(a,b){
+  return `<svg viewBox="0 0 100 92"><path d="M50 86 C8 56 -2 30 14 14 C30 -1 46 8 50 22 C54 8 70 -1 86 14 C102 30 92 56 50 86Z"/><text x="31" y="48" text-anchor="middle">${a}</text><text x="69" y="48" text-anchor="middle">${b}</text></svg>`;
+}
+const POS = [["links oben","top left"],["oben Mitte","top middle"],["rechts oben","top right"],["links Mitte","middle left"],["Mitte","middle"],["rechts Mitte","middle right"],["links unten","bottom left"],["unten Mitte","bottom middle"],["rechts unten","bottom right"]];
+const COL = {blau:{adj:"blauer",en:"blue",css:"var(--blue)"},grün:{adj:"grüner",en:"green",css:"var(--green)"},gelb:{adj:"gelber",en:"yellow",css:"var(--yellow)"},rot:{adj:"roter",en:"red",css:"var(--red)"}};
+const REL_EN = {"über":"above","unter":"below","links von":"left of","rechts von":"right of"};
+function relCell(c,rel){
+  const r=Math.floor(c/3), k=c%3;
+  if(rel==="über") return r>0?c-3:null; if(rel==="unter") return r<2?c+3:null;
+  if(rel==="links von") return k>0?c-1:null; return k<2?c+1:null;
+}
+function ruleText(r){
+  const de=L()==="de", adj=de?COL[r.col].adj:COL[r.col].en, dot=de?"Punkt":"dot";
+  if(r.kind==="abs") return `${POS[r.cell][de?0:1]}: ${adj} ${dot}`;
+  return `${de?r.rel:REL_EN[r.rel]} ${de?r.baseCol:COL[r.baseCol].en}: ${adj} ${dot}`;
+}
+function gridHTML(grid,labels,clickable,marks){
+  return `<div class="rgrid" id="rgrid">${grid.map((c,i)=>{
+    const cls="rc"+(marks&&marks[i]?" "+marks[i]:"");
+    const inner=labels?`<small>${POS[i][L()==="de"?0:1]}</small>`:"";
+    const st=`background:${c?COL[c].css:"var(--card)"}`;
+    return clickable?`<button class="${cls}" style="${st}" data-w="rcell" data-i="${i}">${inner}</button>`:`<div class="${cls}" style="${st}">${inner}</div>`;
+  }).join("")}</div>`;
+}
+function compareDots(a,b){
+  const row=(n,o)=>`<div class="pd">${Array.from({length:n},(_,i)=>`<i class="${i<o?"a":"x"}"></i>`).join("")}</div>`;
+  const m=Math.min(a,b);
+  return `<div class="cdots">${row(a,m)}${row(b,m)}</div>`;
+}
+
+/* ---- typed cells ---- */
+function wCell(id,ans){ W.cells[id]={val:"",ans:String(ans),state:""}; return `<button class="wc blank" data-w="cell" data-id="${id}"></button>`; }
+function wPaintCells(){
+  document.querySelectorAll("#vWork .wc[data-id]").forEach(el=>{
+    const c=W.cells[el.dataset.id]; if(!c) return;
+    el.textContent=c.val;
+    el.classList.toggle("bad",c.state==="bad"); el.classList.toggle("ok",c.state==="ok"); el.classList.toggle("rev",c.state==="rev");
+    el.classList.toggle("foc",W.focus===el.dataset.id&&!W.locked);
+  });
+}
+function wFirstFocus(){ const ids=Object.keys(W.cells); W.focus=ids.length?ids[0]:null; wPaintCells(); }
+function wNextFocus(){
+  const ids=Object.keys(W.cells), k=ids.indexOf(W.focus);
+  for(let j=1;j<=ids.length;j++){ const id=ids[(k+j)%ids.length]; if(W.cells[id].val===""||W.cells[id].state==="bad"){ W.focus=id; return; } }
+}
+function wDigit(d){
+  const id=W.focus; if(!id||!W.cells[id]||W.locked) return;
+  const c=W.cells[id];
+  c.val=(c.val==="0"||c.val.length>=2)?d:c.val+d; if(c.state==="bad") c.state="";
+  tick(1);
+  if(c.val.length>=c.ans.length) wNextFocus();
+  wPaintCells();
+}
+function wCheckCells(){
+  let ok=true;
+  Object.values(W.cells).forEach(c=>{ if(c.val===c.ans) c.state="ok"; else { c.state="bad"; ok=false; } });
+  wPaintCells(); return ok;
+}
+function wRevealCells(){ Object.values(W.cells).forEach(c=>{ c.val=c.ans; c.state="rev"; }); wPaintCells(); }
+WA.cell = el => { if(W.locked) return; W.focus=el.dataset.id; wPaintCells(); };
+WA.d = el => { if(W&&W.view==="play") wDigit(el.dataset.d); };
+WA.del = () => { if(!W||W.locked||!W.focus) return; const c=W.cells[W.focus]; if(c){ c.val=c.val.slice(0,-1); if(c.state==="bad") c.state=""; wPaintCells(); } };
+
+/* ---- the 7 task formats ---- */
+const WTYPES = {
+ blitz:{ count:8, pad:()=>true,
+  gen(){ const n=pick([2,3,4,5,6,7,8,9,10,4,6,7,8,5,9,3]); return {n,style:n<=6?pick(["dice","five"]):"five",key:"b"+n}; },
+  render(it){
+    return `<div class="ask">${wl("Schau genau hin!","Look closely!")}</div><div class="flash" id="flash">${dotsHTML(it.n,it.style)}</div><div class="ask">${wl("Wie viele Punkte?","How many dots?")}</div>${wCell("c0",it.n)}`;
+  },
+  after(it){ const ms=W.i<2?2600:W.i<5?1800:1300; W.flashT=setTimeout(wHideFlash,ms); },
+  extraBtn(){ return `<button class="mini" data-w="again">👁 ${wl("Nochmal sehen","Look again")}</button>`; },
+  check(){ return wCheckCells(); }, reveal(){ wRevealCells(); },
+  hint(it){ W.helped=true; return `${dotsHTML(it.n,"five",true)}<div class="cap">${it.n>5?wl(`Eine volle Reihe sind 5. Dazu noch ${it.n-5}: 5 + ${it.n-5} = ${it.n}.`,`A full row is 5. Plus ${it.n-5} more: 5 + ${it.n-5} = ${it.n}.`):wl(`Das sind ${it.n} Punkte. Du musst nicht zählen: Such bekannte Bilder!`,`That is ${it.n} dots. Look for pictures you know!`)}</div>`; }
+ },
+ raum:{ count:4, pad:()=>false,
+  gen(){
+    const cols=wShuffle(Object.keys(COL)).slice(0,3);
+    for(;;){
+      const a=ri(0,8), b=ri(0,8); if(a===b) continue;
+      const rel=pick(["über","unter","links von","rechts von"]), base=ri(0,1), tc=relCell(base?b:a,rel);
+      if(tc===null||tc===a||tc===b) continue;
+      return {cols,rules:[{kind:"abs",cell:a,col:cols[0]},{kind:"abs",cell:b,col:cols[1]},{kind:"rel",rel,baseCol:cols[base],cell:tc,col:cols[2]}],key:[a,b,tc,rel,cols.join()].join()};
+    }
+  },
+  render(it){
+    W.extra.grid=Array(9).fill(null); W.extra.paint=it.cols[0]; W.extra.labels=false; W.extra.marks={};
+    return `<div class="rwrap"><div class="rules" id="rules">${it.rules.map((r,i)=>`<div data-r="${i}">${ruleText(r)}</div>`).join("")}</div>
+      <div class="pal" id="pal">${it.cols.map(c=>`<button class="pc${W.extra.paint===c?" on":""}" style="background:${COL[c].css}" data-w="pal" data-c="${c}" aria-label="${c}"></button>`).join("")}<button class="pc er" data-w="pal" data-c="" aria-label="radieren">🧽</button></div>
+      <div id="gridbox">${gridHTML(W.extra.grid,false,true)}</div></div>`;
+  },
+  check(it){
+    const sol=Array(9).fill(null); it.rules.forEach(r=>sol[r.cell]=r.col);
+    const marks={}; let ok=true;
+    for(let i=0;i<9;i++) if(W.extra.grid[i]!==sol[i]){ ok=false; marks[i]="rbad"; }
+    W.extra.marks=marks; wRaumRefresh(); return ok;
+  },
+  reveal(it){ const g=Array(9).fill(null); it.rules.forEach(r=>g[r.cell]=r.col); W.extra.grid=g; W.extra.marks={}; wRaumRefresh(); },
+  hint(it){
+    W.extra.labels=true; wRaumRefresh();
+    const first=it.rules.findIndex(r=>W.extra.grid[r.cell]!==r.col);
+    document.querySelectorAll("#rules div").forEach(d=>d.classList.toggle("hl",+d.dataset.r===first));
+    return `<div class="cap">${wl("Jedes Feld hat einen Namen. Lies die markierte Zeile und suche das Feld.","Every square has a name. Read the highlighted line and find the square.")}</div>`;
+  }
+ },
+ haus:{ count:3, pad:()=>true,
+  gen(){
+    const N=pick([4,5,5,6,6,7,8]), ord=Math.random()<.55; let rows=[];
+    for(let i=0;i<=N;i++) rows.push({l:N-i,r:i});
+    if(!ord) rows=wShuffle(rows);
+    rows.forEach(r=>{ const m=Math.random(); r.show=m<.2?"both":(m<.6?"l":"r"); });
+    if(rows.filter(r=>r.show!=="both").length<3) rows.slice(0,3).forEach(r=>r.show="l");
+    return {N,rows,key:N+rows.map(r=>r.l+r.show).join()};
+  },
+  render(it){
+    return `<div class="ask">${wl(`Zusammen immer ${it.N}`,`Always ${it.N} together`)}</div>`+houseHTML(it.N,it.rows,(r,side,i)=>{
+      const shown=r.show==="both"||r.show===side, v=side==="l"?r.l:r.r;
+      return shown?fixedCell(v):wCell("h"+i+side,v);
+    });
+  },
+  check(){ return wCheckCells(); }, reveal(){ wRevealCells(); },
+  hint(it){
+    const r=it.rows.find(x=>x.show!=="both"), a=r.show==="l"?r.l:r.r;
+    return `${pairDots(a,it.N-a)}<div class="cap">${wl(`${a} und noch ? sind zusammen ${it.N}. Die orangen Punkte fehlen.`,`${a} and ? make ${it.N}. The orange dots are missing.`)}</div>`;
+  }
+ },
+ herz:{ count:3, pad:it=>it.mode==="fill",
+  gen(){
+    if(Math.random()<.6){
+      const loves=wShuffle([0,1,2,3,4,5,6,7,8,9,10]).slice(0,ri(4,5)).map(a=>({a,b:10-a,love:true}));
+      const bads=[]; while(bads.length<8-loves.length){ const a=ri(1,9), s=pick([7,8,9,11,12]), b=s-a; if(b<0||b>10||a+b===10) continue; bads.push({a,b,love:false}); }
+      const hearts=wShuffle(loves.concat(bads)).map(h=>Math.random()<.5?{a:h.b,b:h.a,love:h.love}:h);
+      return {mode:"find",hearts,key:"f"+hearts.map(h=>h.a+"-"+h.b).join()};
+    }
+    const as=wShuffle([0,1,2,3,4,5,6,7,8,9,10]).slice(0,4), hearts=as.map(a=>({known:a,side:Math.random()<.5?"l":"r"}));
+    return {mode:"fill",hearts,key:"g"+as.join()};
+  },
+  render(it){
+    if(it.mode==="find"){
+      W.sel={};
+      return `<div class="ask">${wl("Finde alle verliebten Zahlen (immer 10).","Find all the love numbers (always 10).")}</div><div class="hearts">${it.hearts.map((h,i)=>`<button class="heart" data-w="heart" data-i="${i}" aria-label="${h.a} ${h.b}">${heartSVG(h.a,h.b)}</button>`).join("")}</div>`;
+    }
+    return `<div class="ask">${wl("Ergänze: Zusammen immer 10.","Fill in: always 10 together.")}</div><div class="hearts" style="grid-template-columns:1fr 1fr">${it.hearts.map((h,i)=>{
+      const miss=10-h.known, k=`<span class="wc fixed">${h.known}</span>`, c=wCell("g"+i,miss);
+      return `<div class="hfill"><span>💞</span><div class="hp">${h.side==="l"?k+" "+c:c+" "+k}</div></div>`;
+    }).join("")}</div>`;
+  },
+  check(it){
+    if(it.mode==="fill") return wCheckCells();
+    let ok=true;
+    document.querySelectorAll("#vWork .heart").forEach((el,i)=>{
+      const want=it.hearts[i].love, got=!!W.sel[i];
+      el.classList.remove("bad","miss");
+      if(got&&!want){ ok=false; el.classList.add("bad"); } else if(!got&&want){ ok=false; el.classList.add("miss"); }
+    });
+    return ok;
+  },
+  reveal(it){
+    if(it.mode==="fill") return wRevealCells();
+    document.querySelectorAll("#vWork .heart").forEach((el,i)=>{ el.classList.remove("bad","miss","sel"); if(it.hearts[i].love){ el.classList.add("sel","rev"); } });
+  },
+  hint(it){
+    const a=it.mode==="find"?pick([6,7,3,4]):it.hearts[0].known;
+    return `${pairDots(a,10-a)}<div class="cap">${wl(`${a} und ${10-a} sind zusammen 10: verliebt! Rechne ${a} + ? = 10.`,`${a} and ${10-a} make 10: in love! Think ${a} + ? = 10.`)}</div>`;
+  }
+ },
+ zerl:{ count:6, pad:()=>true,
+  gen(){ const N=pick([3,4,5,5,6,6,7,8,9,10]), a=ri(1,N-1); return {N,a,key:N+"-"+a}; },
+  render(it){
+    return `<div class="zk"><div style="flex:1;display:flex;justify-content:center">${dotsHTML(it.a,"five")}</div><div class="zstar"><span>⭐</span><b>${it.N}</b></div></div>
+      <div class="ask">${wl("Zerlege die Zahl.","Split the number.")}</div><div class="zeq">${wCell("z1",it.a)} + ${wCell("z2",it.N-it.a)} <span>= ${it.N}</span></div>`;
+  },
+  check(){ return wCheckCells(); }, reveal(){ wRevealCells(); },
+  hint(it){ return `${ringDots(it.a,it.N)}<div class="cap">${wl(`Die Zahl im Stern ist ${it.N}. Du siehst ${it.a} Punkte. Die gestrichelten Kreise fehlen noch.`,`The number in the star is ${it.N}. You see ${it.a} dots. The dashed circles are still missing.`)}</div>`; }
+ },
+ vergl:{ count:8, pad:it=>it.mode==="fill",
+  gen(){
+    if(Math.random()<.72){
+      const a=ri(0,10); let b=a; if(Math.random()>.2){ b=a+pick([-3,-2,-1,1,2,3]); if(b<0||b>10) b=a+(a>5?-1:1); }
+      return {mode:"sign",a,b,ans:a<b?"<":a>b?">":"=",key:"s"+a+"_"+b};
+    }
+    const sign=pick(["<",">"]), left=Math.random()<.5;
+    // fixed number n and blank on one side; make sure a valid answer exists in 0..10
+    const n=sign===">"?(left?ri(1,10):ri(0,9)):(left?ri(0,9):ri(1,10));
+    return {mode:"fill",n,sign,left,key:"f"+n+sign+left};
+  },
+  render(it){
+    if(it.mode==="sign") return `<div class="ask">${wl("Setze <  =  > richtig ein.","Choose <  =  > correctly.")}</div><div class="vrow"><span>${it.a}</span><span class="vcirc" id="vs">?</span><span>${it.b}</span></div>
+      <div class="signs">${["<","=",">"].map(s=>`<button class="sg" data-w="sign" data-s="${s}">${s}</button>`).join("")}</div>`;
+    const c=wCell("v0",""); // validated separately
+    return `<div class="ask">${wl("Schreibe eine passende Zahl.","Write a number that fits.")}</div><div class="vrow">${it.left?`<span>${it.n}</span><span class="vcirc">${it.sign}</span>${c}`:`${c}<span class="vcirc">${it.sign}</span><span>${it.n}</span>`}</div>`;
+  },
+  check(it){
+    if(it.mode==="sign"){ const okS=W.extra.sign===it.ans, e=$("#vs"); if(e) e.className="vcirc "+(okS?"ok":"bad"); return okS; }
+    const c=W.cells.v0, v=parseInt(c.val,10);
+    // x is on the blank side
+    const ok = !isNaN(v) && v>=0 && v<=10 && (it.left ? (it.sign==="<"? it.n<v : it.n>v) : (it.sign==="<"? v<it.n : v>it.n));
+    c.state=ok?"ok":"bad"; wPaintCells(); return ok;
+  },
+  reveal(it){
+    if(it.mode==="sign"){ const e=$("#vs"); if(e){ e.textContent=it.ans; e.className="vcirc ok"; } return; }
+    const v=it.left?(it.sign==="<"?it.n+1:it.n-1):(it.sign==="<"?it.n-1:it.n+1);
+    W.cells.v0.val=String(v); W.cells.v0.state="rev"; wPaintCells();
+  },
+  hint(it){
+    if(it.mode==="sign") return `${compareDots(it.a,it.b)}<div class="cap">${wl("Lege Punkt zu Punkt. Wer Punkte übrig hat (rot), hat mehr. Das Krokodil 🐊 öffnet sein Maul zur größeren Zahl.","Match dot to dot. The side with dots left over (red) has more. The crocodile 🐊 opens its mouth towards the bigger number.")}</div>`;
+    return `<div class="cap">${wl("Das Krokodil 🐊 frisst die größere Zahl: Das Maul zeigt zur größeren Seite. Probiere eine Zahl aus!","The crocodile 🐊 eats the bigger number: the mouth points to the bigger side. Try a number!")}</div>`;
+  }
+ },
+ reihe:{ count:6, pad:()=>true,
+  gen(){
+    const types=[{s:1,f:()=>ri(0,10)},{s:2,f:()=>pick([0,1,2,3,4])},{s:-1,f:()=>ri(9,16)},{s:-2,f:()=>pick([12,14,15,16,17])},{s:5,f:()=>pick([0,0,1])},{s:10,f:()=>0}];
+    const t=pick(types), st=t.f(), arr=Array.from({length:6},(_,i)=>st+t.s*i);
+    return {arr,step:t.s,key:arr.join()};
+  },
+  render(it){
+    const c=it.arr.map((v,i)=>i<3?fixedCell(v):wCell("q"+i,v));
+    return `<div class="ask">${wl("Wie geht es weiter?","What comes next?")}</div><div class="seq">${c.join("<span>,</span>")}</div>`;
+  },
+  check(){ return wCheckCells(); }, reveal(){ wRevealCells(); },
+  hint(it){
+    const s=it.step, lab=(s>0?"+":"−")+Math.abs(s);
+    return `<div class="seq">${it.arr.slice(0,3).map((v,i)=>`<span class="wc fixed">${v}</span>${i<2?`<span class="arrows">→ ${lab} →</span>`:""}`).join("")}</div><div class="cap">${wl(`Schau die ersten Zahlen an: Es geht immer ${lab}.`,`Look at the first numbers: it is always ${lab}.`)}</div>`;
+  }
+ }
+};
+
+/* ---- room (grid) helpers ---- */
+function wRaumRefresh(){
+  const box=$("#gridbox"); if(!box) return;
+  box.innerHTML=gridHTML(W.extra.grid,W.extra.labels,!W.locked,W.extra.marks);
+}
+WA.pal = el => {
+  W.extra.paint=el.dataset.c||null;
+  document.querySelectorAll("#pal .pc").forEach(b=>b.classList.toggle("on",(b.dataset.c||null)===W.extra.paint));
+};
+WA.rcell = el => { if(W.locked) return; const i=+el.dataset.i; W.extra.grid[i]=W.extra.paint; W.extra.marks[i]=""; tick(1); wRaumRefresh(); };
+WA.heart = el => {
+  if(W.locked) return; const i=+el.dataset.i; W.sel[i]=!W.sel[i];
+  el.classList.toggle("sel",!!W.sel[i]); el.classList.remove("bad","miss"); tick(1);
+};
+WA.sign = el => {
+  if(W.locked) return; W.extra.sign=el.dataset.s;
+  const v=$("#vs"); if(v){ v.textContent=el.dataset.s; v.className="vcirc"; }
+  WA.check();
+};
+function wHideFlash(){ const f=$("#flash"); if(f){ f.innerHTML='<span class="bolt">⚡</span>'; f.classList.add("off"); } }
+WA.again = () => {
+  if(W.locked) return; const it=W.items[W.i].d; W.helped=true;
+  const f=$("#flash"); if(!f) return; f.innerHTML=dotsHTML(it.n,it.style); f.classList.remove("off");
+  clearTimeout(W.flashT); W.flashT=setTimeout(wHideFlash,2400);
+};
+
+/* ---- hub, play loop, results ---- */
+function wHub(){
+  clearTimeout(W&&W.flashT); W={view:"hub"}; show("vWork");
+  wSet(`<div class="bar"><button class="back" data-w="menu">← ${t().back}</button><div class="ttl" style="flex:1;text-align:center;font-weight:600">📝 ${wl("Klassenarbeit-Training","Class test training")}</div></div>
+  <p class="lead">${wl("Diese Aufgaben kennt Juan aus seinem Arbeitsblatt. Erst erklären, dann üben. Die Zahlen sind jedes Mal neu!","Juan knows these tasks from his worksheet. First learn, then practise. The numbers are new every time!")}</p>
+  <div class="wgrid">${WT.map(x=>`<div class="wt" style="--c:${x.c}"><div class="wti"><span class="ic">${x.ic}</span><b>${x[L()]}</b><span class="ex">${x.sub(L())}</span><span class="wst">${starsHTML(wStars(x.id))}</span></div>
+    <div class="wtb"><button class="mini" data-w="explain" data-t="${x.id}">📖 ${wl("Erklären","Learn")}</button><button class="mini on" data-w="play" data-t="${x.id}">✏️ ${wl("Üben","Practise")}</button></div></div>`).join("")}</div>
+  <button class="big" data-w="play" data-t="mix">🎲 ${wl("Probe-Arbeitsblatt (alles gemischt)","Practice worksheet (everything mixed)")}</button>`);
+}
+WA.menu = () => { clearTimeout(W&&W.flashT); stopSpeakW(); renderMenu(); show("vMenu"); };
+WA.hub = () => { clearTimeout(W&&W.flashT); wHub(); };
+function stopSpeakW(){ try{ speechSynthesis.cancel(); }catch(e){} }
+WA.play = el => wStart(el.dataset.t);
+function wStart(type){
+  const items = type==="mix"
+    ? WT.map(x=>({t:x.id,d:WTYPES[x.id].gen()}))
+    : (()=>{ const T=WTYPES[type], seen=new Set(), out=[]; let g=0; while(out.length<T.count&&g++<200){ const d=T.gen(); if(seen.has(d.key)) continue; seen.add(d.key); out.push({t:type,d}); } return out; })();
+  W={view:"play",type,items,i:0,score:0,res:[],tries:0,locked:false,cells:{},focus:null,sel:{},extra:{},helped:false,reveal:false};
+  wDraw();
+}
+function wDots(){ return W.items.map((_,i)=>`<i class="${W.res[i]||(i===W.i?"cur":"")}"></i>`).join(""); }
+function wDraw(){
+  clearTimeout(W.flashT);
+  const cur=W.items[W.i], T=WTYPES[cur.t], it=cur.d;
+  W.cells={}; W.focus=null; W.sel={}; W.extra={}; W.tries=0; W.locked=false; W.helped=false; W.reveal=false;
+  const task=T.render(it), usePad=T.pad(it);
+  wSet(`<div class="bar"><button class="back" data-w="hub">← ${wl("Aufgaben","Tasks")}</button><div class="dots">${wDots()}</div></div>
+  <div class="wcard" id="wtask">${task}</div>
+  <div class="msg" id="wmsg" aria-live="polite"></div>
+  <div class="actions"><button class="mini" data-w="hint">💡 ${wl("Tipp","Hint")}</button>${T.extraBtn?T.extraBtn(it):""}</div>
+  <div class="hintbox hidden" id="whint"></div>
+  ${usePad?`<div class="pad" id="wpad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button class="k" data-w="d" data-d="${d}">${d}</button>`).join("")}<button class="k del" data-w="del" aria-label="Löschen">⌫</button><button class="k" data-w="d" data-d="0">0</button><button class="k go" data-w="check" id="wgo" aria-label="Prüfen">✓</button></div>`
+          :`<button class="big" data-w="check" id="wgo">✓ ${wl("Prüfen","Check")}</button>`}`);
+  fitWork();
+  if(usePad) wFirstFocus();
+  if(T.after) T.after(it);
+}
+function fitWork(){}
+WA.hint = () => {
+  if(!W||W.view!=="play") return; const cur=W.items[W.i], T=WTYPES[cur.t];
+  const box=$("#whint"); box.innerHTML=T.hint(cur.d); box.classList.remove("hidden"); W.helped=true;
+};
+WA.check = () => {
+  if(!W||W.view!=="play") return;
+  if(W.reveal){ WA.next(); return; }
+  if(W.locked) return;
+  const cur=W.items[W.i], T=WTYPES[cur.t], it=cur.d;
+  const ok=T.check(it);
+  if(ok){
+    W.locked=true; const first=W.tries===0&&!W.helped;
+    W.res[W.i]=first?"ok":"second"; if(first) W.score++;
+    sfx("ok"); wMsg("✔ "+pick(t().praise),"good"); wPaintCells();
+    const idx=W.i; setTimeout(()=>{ if(W&&W.view==="play"&&W.i===idx&&W.locked&&!W.reveal) WA.next(); },1300);
+  } else {
+    W.tries++; sfx("bad");
+    if(W.tries>=2){
+      W.locked=true; W.reveal=true; W.res[W.i]="bad"; T.reveal(it);
+      wMsg(wl("So geht es. Schau genau hin und merke es dir!","This is how it works. Look closely and remember it!"),"try");
+      const hb=$("#whint"); if(hb&&hb.classList.contains("hidden")){ hb.innerHTML=T.hint(it); hb.classList.remove("hidden"); }
+      const go=$("#wgo"); if(go){ go.textContent=wl("Weiter","Next"); go.classList.remove("go"); }
+    } else {
+      wMsg(pick(t().again),"try");
+      if(W.tries===1){ const hb=$("#whint"); if(hb&&hb.classList.contains("hidden")){ hb.innerHTML=T.hint(it); hb.classList.remove("hidden"); } }
+    }
+  }
+};
+WA.next = () => {
+  W.i++;
+  if(W.i>=W.items.length){
+    const n=W.items.length, pct=W.score/n, st=pct>=.9?3:pct>=.7?2:pct>=.4?1:0, key="w-"+W.type;
+    if(st>(stars[key]||0)){ stars[key]=st; store.set("rh-stars",stars); }
+    sfx("done"); const type=W.type, score=W.score;
+    wSet(`<div class="res pop"><h2>${[wl("Weiter üben!","Keep practising!"),wl("Gut gemacht!","Well done!"),wl("Sehr gut!","Very good!"),wl("Fantastisch!","Fantastic!")][st]}</h2>
+      <div class="bigstars">${starsHTML(st)}</div><p>${wl(`${score} von ${n} gleich richtig`,`${score} of ${n} right first time`)}</p>
+      <button class="big" data-w="play" data-t="${type}">🔁 ${wl("Nochmal üben","Practise again")}</button>
+      ${type!=="mix"?`<button class="big alt" data-w="explain" data-t="${type}">📖 ${wl("Erklärung ansehen","See the explanation")}</button>`:""}
+      <button class="big alt" data-w="hub">← ${wl("Alle Aufgaben","All tasks")}</button></div>`);
+    W.view="result";
+  } else wDraw();
+};
+
+/* ---- explanations ---- */
+const wFixedHouse = (N,show) => { const rows=[]; for(let i=0;i<=N;i++) rows.push({l:N-i,r:i}); return houseHTML(N,rows.slice(0,show),(r,s)=>fixedCell(s==="l"?r.l:r.r)); };
+const EXP = {
+ blitz:()=>[
+  {v:`<div class="flash">${dotsHTML(4,"dice")}</div>`,say:X("Blitzzahlen: Du siehst Punkte nur ganz kurz. Du musst nicht einzeln zählen. Schau auf das Bild: Das sind vier!","Flash numbers: you see dots only for a moment. Do not count one by one. Look at the picture: that is four!")},
+  {v:`<div class="flash">${dotsHTML(8,"five",true)}</div>`,say:X("Eine volle Reihe sind fünf. Dann kommen noch drei dazu. Fünf und drei sind acht!","A full row is five. Three more come after it. Five and three make eight!")},
+  {v:`<div class="flash">${dotsHTML(10,"five",true)}</div>`,say:X("Zwei volle Reihen sind zehn. Merke dir diese Bilder, dann siehst du die Zahl auf einen Blick.","Two full rows are ten. Remember these pictures and you will see the number at a glance.")}
+ ],
+ raum:()=>[
+  {v:`<div class="rwrap">${gridHTML(Array(9).fill(null),true,false)}</div>`,say:X("So heißen die neun Felder: links oben, oben Mitte, rechts oben, und so weiter. In der Mitte ist die Mitte.","These are the names of the nine squares: top left, top middle, top right and so on. In the middle is the middle.")},
+  {v:`<div class="rwrap"><div class="rules">${ruleText({kind:"abs",cell:8,col:"blau"})}</div>${gridHTML(["","","","","","","","","blau"].map(x=>x||null),false,false)}</div>`,say:X("Rechts unten: blauer Punkt. Du malst das Feld rechts unten blau an.","Bottom right: blue dot. You colour the bottom right square blue.")},
+  {v:`<div class="rwrap"><div class="rules">${ruleText({kind:"abs",cell:4,col:"blau"})}<br>${ruleText({kind:"rel",rel:"über",baseCol:"blau",col:"gelb"})}</div>${gridHTML([null,"gelb",null,null,"blau",null,null,null,null],false,false)}</div>`,say:X("Über blau heißt: ein Feld höher als der blaue Punkt. Dort steht der gelbe Punkt.","Above blue means: one square higher than the blue dot. The yellow dot goes there.")}
+ ],
+ haus:()=>[
+  {v:wFixedHouse(5,6),say:X("Die Zahl auf dem Dach ist fünf. In jedem Stockwerk wohnen zwei Zahlen. Zusammen sind sie immer fünf.","The number on the roof is five. Two numbers live on every floor. Together they are always five.")},
+  {v:`<div class="ask">3 + 2 = 5</div>${pairDots(3,2)}`,say:X("Zum Beispiel drei und zwei. Drei Punkte und zwei Punkte sind zusammen fünf Punkte.","For example three and two. Three dots and two dots make five dots.")},
+  {v:wFixedHouse(5,6),say:X("Links wird die Zahl immer kleiner, rechts wird sie immer größer. Fehlt eine Zahl? Dann rechne: Wie viel fehlt bis fünf?","On the left the number gets smaller, on the right it gets bigger. A number is missing? Then think: how much is missing up to five?")}
+ ],
+ herz:()=>[
+  {v:`<div class="hearts" style="grid-template-columns:1fr;max-width:140px"><div class="heart sel">${heartSVG(6,4)}</div></div>${pairDots(6,4)}`,say:X("Verliebte Zahlen ergeben zusammen zehn. Sechs und vier sind zehn. Das ist ein verliebtes Paar!","Love numbers make ten together. Six and four are ten. That is a pair in love!")},
+  {v:`<div class="hearts" style="grid-template-columns:1fr;max-width:140px"><div class="heart">${heartSVG(5,3)}</div></div>${pairDots(5,3)}`,say:X("Fünf und drei sind nur acht. Das sind keine verliebten Zahlen.","Five and three are only eight. Those are not love numbers.")},
+  {v:`<div class="hearts">${[[1,9],[2,8],[3,7],[4,6],[5,5],[0,10]].map(p=>`<div class="heart sel">${heartSVG(p[0],p[1])}</div>`).join("")}</div>`,say:X("Diese Paare musst du kennen: eins und neun, zwei und acht, drei und sieben, vier und sechs, fünf und fünf, null und zehn.","You need to know these pairs: one and nine, two and eight, three and seven, four and six, five and five, zero and ten.")}
+ ],
+ zerl:()=>[
+  {v:`<div class="zk"><div style="flex:1;display:flex;justify-content:center">${dotsHTML(3,"five")}</div><div class="zstar"><span>⭐</span><b>5</b></div></div>`,say:X("Links siehst du drei Punkte. Im Stern steht die Zahl fünf. Die ganze Zahl ist fünf.","On the left you see three dots. The star shows five. The whole number is five.")},
+  {v:ringDots(3,5),say:X("Drei Punkte sind da. Es fehlen noch zwei, damit es fünf sind.","Three dots are there. Two are missing to make five.")},
+  {v:`<div class="zeq"><span class="wc fixed">3</span> + <span class="wc fixed">2</span> = 5</div>`,say:X("Du schreibst: drei plus zwei gleich fünf. Die zwei Teile ergeben die ganze Zahl.","You write: three plus two equals five. The two parts make the whole number.")}
+ ],
+ vergl:()=>[
+  {v:compareDots(7,4),say:X("Welche Seite hat mehr? Lege Punkt zu Punkt. Bei sieben bleiben drei Punkte übrig (rot). Also ist sieben größer als vier.","Which side has more? Match dot to dot. Seven has three dots left over (red). So seven is bigger than four.")},
+  {v:`<div class="vrow"><span>7</span><span class="vcirc">&gt;</span><span>4</span></div><div style="font-size:3rem">🐊</div>`,say:X("Das Zeichen ist wie ein Krokodilmaul. Es öffnet sich immer zur größeren Zahl, denn das Krokodil will die große Zahl fressen.","The sign is like a crocodile mouth. It always opens towards the bigger number, because the crocodile wants to eat the big number.")},
+  {v:`<div class="wrow"><div class="vrow"><span>3</span><span class="vcirc">=</span><span>3</span></div><div class="vrow"><span>2</span><span class="vcirc">&lt;</span><span>5</span></div></div>`,say:X("Sind beide Zahlen gleich, schreibst du das Gleichzeichen. Zwei ist kleiner als fünf, das Maul zeigt zur fünf.","If both numbers are the same you write the equals sign. Two is smaller than five, the mouth points to the five.")}
+ ],
+ reihe:()=>[
+  {v:`<div class="seq">${[0,2,4].map((v,i)=>`${fixedCell(v)}${i<2?'<span class="arrows">→ +2 →</span>':""}`).join("")}<span class="arrows">→ ? → ? → ?</span></div>`,say:X("Schau, wie die ersten Zahlen springen: null, zwei, vier. Immer plus zwei. Dann geht es weiter mit sechs, acht, zehn.","Look how the first numbers jump: zero, two, four. Always plus two. Then it goes on with six, eight, ten.")},
+  {v:`<div class="seq">${[13,12,11].map((v,i)=>`${fixedCell(v)}${i<2?'<span class="arrows">→ −1 →</span>':""}`).join("")}<span class="arrows">→ ? → ? → ?</span></div>`,say:X("Dreizehn, zwölf, elf. Die Zahlen werden kleiner: immer minus eins. Dann kommen zehn, neun, acht.","Thirteen, twelve, eleven. The numbers get smaller: always minus one. Then come ten, nine, eight.")},
+  {v:`<div class="ask">${wl("Wie weit ist es von der ersten zur zweiten Zahl?","How far is it from the first to the second number?")}</div><div class="seq">${[1,3,5].map((v,i)=>`${fixedCell(v)}${i<2?'<span class="arrows">→ +2 →</span>':""}`).join("")}</div>`,say:X("Prüfe immer zuerst, wie weit es von der ersten zur zweiten Zahl ist. Dann machst du denselben Schritt noch dreimal.","Always check first how far it is from the first to the second number. Then you make the same step three more times.")}
+ ]
+};
+function wExplain(type,s){
+  const steps=EXP[type](), x=WT.find(y=>y.id===type);
+  W={view:"explain",type,s:s||0};
+  const st=steps[W.s], last=W.s===steps.length-1, say=st.say(L());
+  wSet(`<div class="bar"><button class="back" data-w="hub">← ${wl("Aufgaben","Tasks")}</button><div class="ttl" style="flex:1;text-align:center;font-weight:600">${x.ic} ${x[L()]}</div></div>
+  <div class="wcard">${st.v}</div>
+  <div class="lsay" style="margin-top:8px">${say}</div>
+  <div class="lnav" style="margin-top:6px">
+   ${last?`<button class="big" data-w="play" data-t="${type}">✏️ ${wl("Jetzt üben","Practise now")}</button>`:`<button class="big" data-w="xnext">${wl("Weiter","Next")} (${W.s+1}/${steps.length})</button>`}
+   <div class="lrow"><button class="mini" data-w="xprev" ${W.s===0?"disabled":""}>← ${wl("Zurück","Back")}</button><button class="mini" data-w="xsay">🔊 ${wl("Vorlesen","Read aloud")}</button></div>
+  </div>`);
+  if(prefs.read) speakText(say);
+}
+WA.explain = el => wExplain(el.dataset.t,0);
+WA.xnext = () => wExplain(W.type,W.s+1);
+WA.xprev = () => wExplain(W.type,Math.max(0,W.s-1));
+WA.xsay = () => speakText(EXP[W.type]()[W.s].say(L()));
+function wRefresh(){ if(!W) return; if(W.view==="hub") wHub(); else if(W.view==="explain") wExplain(W.type,W.s); }
+$("#vWork").addEventListener("click",e=>{ const el=e.target.closest("[data-w]"); if(!el||el.disabled) return; const f=WA[el.dataset.w]; if(f) f(el,e); });
+document.addEventListener("keydown",e=>{
+  if(!W||W.view!=="play"||$("#vWork").classList.contains("hidden")||e.ctrlKey||e.metaKey||e.altKey) return;
+  if(/^[0-9]$/.test(e.key)) wDigit(e.key); else if(e.key==="Backspace") WA.del(); else if(e.key==="Enter") WA.check();
+});
+
 
 /* ---------- init ---------- */
 (function init(){

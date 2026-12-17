@@ -231,6 +231,10 @@ small{font-weight:400; display:block}
 .confetti{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:50}
 .confetti i{position:absolute; top:-10%; font-style:normal; animation:fall 2s linear forwards}
 @keyframes fall{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(112vh) rotate(380deg)}}
+.seg{display:flex; background:var(--card); border-radius:16px; box-shadow:0 4px 0 var(--shadow); overflow:hidden; margin:0 auto 12px; width:fit-content; border:3px solid var(--line)}
+.seg button{padding:9px 18px; font-weight:700; font-size:.95rem; min-height:44px}
+.seg button.on{background:var(--violet); color:#fff}
+.set select{width:100%; height:50px; border-radius:14px; border:3px solid var(--line); padding:0 10px; font:600 1rem "Andika",sans-serif; color:var(--ink); background:var(--bg)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -256,7 +260,7 @@ const store = {
   get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
   set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
 };
-let P = Object.assign({name:"Juan",tr:true,rate:.8}, store.get("de-prefs",{}));
+let P = Object.assign({name:"Juan",tr:true,rate:.8,sl:"de",vde:"",ven:"",music:true,mvol:.06,slow:true}, store.get("de-prefs",{}));
 let S = Object.assign({stars:{},known:{},mastery:{}}, store.get("de-save",{}));
 const savePrefs = () => store.set("de-prefs",P);
 const saveS = () => store.set("de-save",S);
@@ -264,6 +268,7 @@ const fill = t => t.replace(/\{name\}/g,P.name);
 const lbl = (de,en) => `${de}${P.tr?`<small>${en}</small>`:""}`;
 const starsStr = n => `<span class="star">${"★".repeat(n)}<span class="no">${"★".repeat(3-n)}</span></span>`;
 const PRAISE = ["Super!","Richtig!","Toll!","Klasse!","Prima!","Sehr gut!","Genau!"];
+const PRAISE_EN = ["Great!","Correct!","Well done!","Super!","Yes!","Brilliant!"];
 
 /* ============ word data ============ */
 const RAW = [
@@ -298,7 +303,7 @@ const RAW = [
  ["Strand","der","beach","🏖️","reise"],["Zelt","das","tent","⛺","reise"],["Hotel","das","hotel","🏨","reise"],["Boot","das","boat","⛵","reise"],
  ["Brücke","die","bridge","🌉","reise"],["Straße","die","street","🛣️","reise"],["Tasche","die","bag","👜","reise"],["Karte","die","map","🗺️","reise"],
  // mehr Wörter für die neuen Geschichten
- ["Fuchs","der","fox","🦊","tiere"],["Elefant","der","elephant","🐘","tiere"],["Wal","der","whale","🐋","tiere"],["Krabbe","die","crab","🦀","tiere"],
+ ["Fuchs","der","fox","🦊","tiere"],["Elefant","der","elephant","🐘","tiere"],["Schildkröte","die","tortoise","🐢","tiere"],["Ameise","die","ant","🐜","tiere"],["Grille","die","grasshopper","🦗","tiere"],["Wolf","der","wolf","🐺","tiere"],["Schaf","das","sheep","🐑","tiere"],["Traube","die","grape","🍇","essen"],["Stroh","das","straw","🌾","natur"],["Wal","der","whale","🐋","tiere"],["Krabbe","die","crab","🦀","tiere"],
  ["Pilz","der","mushroom","🍄","natur"],["Muschel","die","shell","🐚","natur"],["Insel","die","island","🏝️","natur"],["Wald","der","forest","🌲","natur"],
  ["Himmel","der","sky","🌌","natur"],["Nacht","die","night","🌃","natur"],
  ["Teddy","der","teddy bear","🧸","zuhause"],["Freund","der","friend","🤝","familie"],
@@ -357,6 +362,7 @@ Object.assign(DICT,{morgen:"tomorrow",fährt:"travels / drives",urlaub:"holiday"
 entchen:"little ducks",schwimmen:"swim",see:"lake",köpfchen:"little head",schwänzchen:"little tail",höh:"up high",täubchen:"little doves",gurren:"coo",dach:"roof",lüfte:"air",nach:"after",hänschen:"little Hans",ging:"went",welt:"world",weite:"wide",hinein:"into",stock:"stick",wohlgemut:"cheerful",weinet:"cries",sehr:"very much",mehr:"any more",wünsch:"wish",glück:"luck",blick:"look",kehr:"come",wieder:"again",heim:"home",zurück:"back",backe:"bake",kuchen:"cake",bäcker:"baker",gerufen:"called",wer:"who",guten:"good",backen:"to bake",muss:"must",sieben:"seven",sachen:"things",eier:"eggs",schmalz:"lard",butter:"butter",salz:"salt",mehl:"flour",safran:"saffron",gehl:"yellow",schieb:"push",ofen:"oven",rein:"in",kuckuck:"cuckoo",lasset:"let",uns:"us",singen:"sing",tanzen:"dance",springen:"jump",frühling:"spring",wird:"becomes",nun:"now",summ:"buzz",bienchen:"little bee",herum:"around",ei:"oh",tun:"do",dir:"you",nichts:"nothing",zuleide:"harm",flieg:"fly",nur:"just",aus:"out",heide:"heath",vögel:"birds",schon:"already",welch:"what a",musizieren:"making music",pfeifen:"whistling",zwitschern:"chirping",tirilieren:"warbling",einmarschieren:"march in",sang:"song",schalle:"sound",häschen:"little bunny",grube:"hole",saß:"sat",schlief:"slept",armes:"poor",krank:"ill",dass:"that",hüpfen:"hop",kannst:"can",hüpf:"hop",männlein:"little man",stumm:"silent",still:"quiet",lauter:"pure",purpur:"purple",mäntlein:"little coat",um:"around",mag:"may / can",sein:"be",purpurroten:"purple-red",mäntelein:"little coat",bruder:"brother",jakob:"Jacob",schläfst:"are sleeping",du:"you",hörst:"hear",glocken:"bells",ding:"ding",dang:"dang",dong:"dong",kindlein:"little child",vater:"father",hüt:"watches",schaf:"sheep",mutter:"mother",schüttelt:"shakes",bäumelein:"little tree",fällt:"falls",herab:"down",träumelein:"little dream",abend:"evening",rosen:"roses",bedacht:"covered",näglein:"little carnations",besteckt:"decorated",schlüpf:"slip",deck:"covers",früh:"early",wenn:"when",gott:"God",geweckt:"woken up",vogel:"bird",geflogen:"flown",setzt:"sets",sich:"itself",nieder:"down",fuß:"foot",zettel:"note",schnabel:"beak",gruß:"greeting",von:"from",der:"the"});
 Object.assign(DICT,{gehen:"go",zoo:"zoo",löwe:"lion",stark:"strong",brüllt:"roars",laut:"loud",affen:"monkeys",springen:"jump",elefant:"elephant",lange:"long",nase:"nose",tschüss:"bye",müde:"tired",an:"at",schlüssel:"key",zimmer:"room",springt:"jumps",aufs:"onto the",hopp:"hop",glitzert:"sparkles",abendessen:"dinner",pizza:"pizza",putzt:"brushes",zähne:"teeth",ball:"ball",heißt:"is called",spielen:"play",hallo:"hello",hoch:"high",oh:"oh",nein:"no",wind:"wind",weht:"blows",fällt:"falls",runter:"down",schneit:"snows",alles:"everything",weiß:"white",schneemann:"snowman",bekommt:"gets",seine:"his",kopf:"head",fertig:"finished",wal:"whale",lebt:"lives",schwimmt:"swims",singt:"sings",fische:"fish",hören:"hear",zu:"to",macht:"makes",spaß:"fun",dunkel:"dark",freunde:"friends",geburtstag:"birthday",backt:"bakes",malt:"paints",bild:"picture",herz:"heart",klingelt:"rings",pustet:"blows",kerzen:"candles",
 gans:"goose",gestohlen:"stolen",gib:"give",her:"here",sonst:"otherwise",jäger:"hunter",holen:"fetch",schießgewehr:"rifle",regnet:"rains",lauf:"course",genug:"enough",geregnet:"rained",hört:"stops",auf:"up / on",aufgegangen:"risen",goldnen:"golden",sternlein:"little stars",prangen:"shine",hell:"bright",klar:"clear",schwarz:"black",schweiget:"is silent",wiesen:"meadows",steiget:"rises",nebel:"fog",wunderbar:"wonderful",weißt:"know",wie:"how",viel:"many",blauen:"blue",himmelszelt:"vault of the sky",weithin:"far",welt:"world",polizei:"police",offizier:"officer",fünf:"five",sechs:"six",alte:"old",hex:"witch",sieben:"seven",acht:"eight",neun:"nine",zehn:"ten",schlafen:"sleep",gehn:"go",wandern:"hiking",müllers:"miller’s",lust:"joy",schlechter:"bad",müller:"miller",niemals:"never",fiel:"occurred (to)",pferdchen:"little horse",galopp:"gallop",steine:"stones",brich:"break",beine:"legs"});
+Object.assign(DICT,{"prahlt":"boasts","schnellste":"fastest","ganzen":"whole","lass":"let","wettrennen":"race","schildkröte":"tortoise","langsam":"slowly / slow","rennt":"runs","wind":"wind","schritt":"step","weit":"far","vorn":"ahead","viel":"a lot of","zeit":"time","denkt":"thinks","legt":"lays","immer":"always","weiter":"on","pause":"break","ziel":"finish","jubeln":"cheer","wacht":"wakes up","spät":"late","lehre":"moral","stetig":"steady","gewinnt":"wins","tiere":"animals","plätze":"places","fertig":"ready","los":"go","jedes":"each","bauen":"to build","baut":"builds","stroh":"straw","schnell":"quick","holz":"wood","dritte":"third","zweite":"second","erste":"first","steinen":"bricks","steinhaus":"brick house","strohhaus":"straw house","holzhaus":"wooden house","dauert":"takes","stark":"strong","pustet":"blows","fällt":"falls","um":"over","fest":"firm","gibt":"gives","rennen":"run / race","beide":"both","schweine":"pigs","schweinchen":"little pigs","leben":"live","glücklich":"happily","einmal":"once","waren":"were","packt":"grabs","fresse":"eat","brüllt":"roars","zittert":"trembles","eines":"one","tages":"day","helfe":"help","willst":"want","mir":"me","später":"later","jäger":"hunters","fangen":"catch","netz":"net","nagt":"gnaws","knabber":"nibble","reißt":"tears","frei":"free","freunde":"friends","hilfe":"help","kleine":"small","fleißig":"hard-working","sommer":"summer","warm":"warm","arbeitet":"works","trägt":"carries","körner":"grains","ihr":"her","bald":"soon","winter":"winter","grille":"grasshopper / cricket","geige":"violin","spiel":"play","sammle":"collect","essen":"food / eat","weg":"away","schneit":"snows","kalt":"cold","sehr":"very","kein":"no","klopft":"knocks","etwas":"something","nächstes":"next","jahr":"year","arbeite":"work","zuerst":"first","spielen":"play","hütet":"watches","schafe":"sheep","langweilig":"boring","dorf":"village","leute":"people","wolf":"wolf","keinen":"no","sauer":"angry / sour","gehen":"go","nach":"to","nächsten":"next","wieder":"again","wirklich":"really","schreit":"screams","glaubt":"believes","niemand":"nobody","diesmal":"this time","spaß":"joke / fun","weint":"cries","lüge":"lie","wahrheit":"truth","lügt":"lies","morgen":"morning","glück":"luck","heiß":"hot","durst":"thirst","trauben":"grapes","hängen":"hang","hoch":"high","dick":"plump","süß":"sweet","springt":"jumps","erreichen":"reach","können":"can","müde":"tired","setzt":"sits","sicher":"surely","weiß":"knows","konnte":"could","bekommt":"gets","schlechtreden":"talk down","hase":"hare / rabbit","jemand":"someone"});
 const STORIES = [
  { id:"bruno", title:"Bruno und der Honig", en:"Bruno and the honey",
    words:["Bär","Honig","Biene","Baum","Hase"],
@@ -705,174 +711,175 @@ const STORIES = [
    quiz:[
     {q:"Wer hat Geburtstag?",en:"Whose birthday is it?",choices:[["👨","Papa"],["👩","Mama"],["👧","Lena"]],ok:0},
     {q:"Wer malt ein Bild?",en:"Who paints a picture?",choices:[["👧","Lena"],["👴","Opa"],["👵","Oma"]],ok:0}
+   ]},
+ { id:"hase", title:"Der Hase und die Schildkröte", en:"The Hare and the Tortoise", fable:true,
+   words:["Hase","Schildkröte","Baum","Wald","Fuchs"],
+   pages:[
+   {de:"Der Hase ist schnell. Er prahlt: „Ich bin der Schnellste im ganzen Wald!“",en:"The hare is fast. He boasts: “I am the fastest in the whole forest!”",
+    scene:sc("day",[["☀️",86,66,14,"float"],["🌲",10,14,26,"sway"],["🌲",90,14,28,"sway"],["🐰",46,12,30,"hop"],["💬",68,56,10,"float"]])},
+   {de:"Die Schildkröte ist langsam. Sie sagt: „Lass uns ein Wettrennen machen!“",en:"The tortoise is slow. She says: “Let’s have a race!”",
+    scene:sc("day",[["🐢",30,12,24,"bob"],["🐰",72,12,22,"hop"],["💬",30,50,10,"float"],["🌳",92,16,22,"sway"]])},
+   {de:"Der Hase lacht laut. „Das ist lustig! Aber gut, ich mache mit.“",en:"The hare laughs out loud. “That is funny! But all right, I will race.”",
+    scene:sc("day",[["🐰",60,12,30,"bob"],["😂",60,52,10,"float"],["🐢",20,12,16,"bob"],["☁️",20,72,14,"drift"]])},
+   {de:"Alle Tiere kommen zum Rennen. Auf die Plätze, fertig, los!",en:"All the animals come to the race. Ready, steady, go!",
+    scene:sc("day",[["🐰",20,12,18,"hop"],["🐢",34,12,14,"bob"],["🦔",56,12,12,"bob"],["🐦",70,36,10,"fly"],["🐭",82,12,10,"bob"],["🏁",92,14,12,"sway"]])},
+   {de:"Der Hase rennt wie der Wind. Die Schildkröte geht Schritt für Schritt.",en:"The hare runs like the wind. The tortoise walks step by step.",
+    scene:sc("day",[["🐰",72,12,24,"hop"],["💨",52,24,14,"drift"],["🐢",20,12,18,"bob"],["🌲",90,14,24,"sway"]])},
+   {de:"Der Hase ist weit vorn. „Ich habe viel Zeit“, denkt er. Er legt sich unter einen Baum und schläft ein.",en:"The hare is far ahead. “I have plenty of time,” he thinks. He lies down under a tree and falls asleep.",
+    scene:sc("day",[["🌳",50,10,48,"sway"],["🐰",50,12,22,"bob"],["💤",64,46,10,"float"],["☀️",86,68,12,"float"]])},
+   {de:"Die Schildkröte geht immer weiter. Langsam, aber ohne Pause.",en:"The tortoise keeps going and going. Slowly, but without a break.",
+    scene:sc("day",[["🐢",50,12,24,"bob"],["🌳",20,12,30,"sway"],["🐰",18,12,10],["🏁",90,14,14,"sway"]])},
+   {de:"Die Schildkröte kommt ins Ziel! Alle jubeln. Da wacht der Hase auf. Zu spät!",en:"The tortoise reaches the finish! Everyone cheers. Then the hare wakes up. Too late!",
+    scene:sc("day",[["🏁",70,14,16,"sway"],["🐢",66,12,22,"bob"],["🎉",50,60,12,"float"],["🦔",20,12,12,"hop"],["🐦",34,40,10,"fly"],["🐰",90,12,14,"bob"]])},
+   {de:"Die Lehre: Langsam und stetig gewinnt das Rennen.",en:"The moral: Slow and steady wins the race.",
+    scene:sc("day",[["🏆",50,40,30,"float"],["🐢",50,12,20,"bob"],["⭐",24,62,8,"twinkle"],["⭐",76,66,8,"twinkle"]])}
+   ],
+   quiz:[
+    {q:"Wer gewinnt das Rennen?",en:"Who wins the race?",choices:[["🐢","Schildkröte","tortoise"],["🐰","Hase","hare"],["🦊","Fuchs","fox"]],ok:0},
+    {q:"Was macht der Hase mitten im Rennen?",en:"What does the hare do in the middle of the race?",choices:[["😴","Er schläft.","He sleeps."],["🍎","Er isst.","He eats."],["🛁","Er badet.","He bathes."]],ok:0}
+   ]},
+ { id:"loewe", title:"Der Löwe und die Maus", en:"The Lion and the Mouse", fable:true,
+   words:["Löwe","Maus","Wald","Freund","Herz"],
+   pages:[
+   {de:"Ein Löwe schläft im Wald. Er ist groß und stark.",en:"A lion is sleeping in the forest. He is big and strong.",
+    scene:sc("day",[["🦁",50,12,34,"bob"],["💤",70,50,10,"float"],["🌲",12,14,28,"sway"],["🌲",90,14,26,"sway"]])},
+   {de:"Eine kleine Maus läuft über ihn. Der Löwe wacht auf!",en:"A little mouse runs over him. The lion wakes up!",
+    scene:sc("day",[["🦁",44,12,34,"bob"],["🐭",44,44,10,"hop"],["❗",70,52,10,"float"],["🌲",90,14,24,"sway"]])},
+   {de:"Der Löwe packt die Maus. „Ich fresse dich!“, brüllt er.",en:"The lion grabs the mouse. “I will eat you!” he roars.",
+    scene:sc("day",[["🦁",40,12,34,"bob"],["🐭",70,24,12,"hop"],["💢",62,56,10,"float"],["🌿",90,12,12,"sway"]])},
+   {de:"Die Maus zittert. „Bitte, lass mich frei! Eines Tages helfe ich dir.“",en:"The mouse trembles. “Please let me go! One day I will help you.”",
+    scene:sc("day",[["🐭",60,12,22,"bob"],["🦁",24,12,28,"bob"],["🙏",60,48,10,"float"],["💬",42,56,10,"float"]])},
+   {de:"Der Löwe lacht. „Du, kleine Maus? Wie willst du mir helfen?“ Aber er lässt sie laufen.",en:"The lion laughs. “You, little mouse? How could you help me?” But he lets her go.",
+    scene:sc("day",[["🦁",30,12,32,"bob"],["🐭",76,12,16,"hop"],["😂",30,52,10,"float"],["🌲",92,14,22,"sway"]])},
+   {de:"Später fangen Jäger den Löwen in einem Netz.",en:"Later hunters catch the lion in a net.",
+    scene:sc("day",[["🦁",50,12,26,"bob"],["🕸️",50,22,36],["👨",14,12,18,"bob"],["👨",86,12,18,"bob"]])},
+   {de:"Der Löwe brüllt laut. Die Maus hört ihn und kommt gelaufen.",en:"The lion roars loudly. The mouse hears him and comes running.",
+    scene:sc("day",[["🦁",30,12,26,"bob"],["🕸️",30,22,30],["🐭",74,12,14,"hop"],["💨",56,24,10,"drift"],["🔊",52,56,10,"float"]])},
+   {de:"Die Maus nagt am Netz. Knabber, knabber! Das Netz reißt, der Löwe ist frei.",en:"The mouse gnaws at the net. Nibble, nibble! The net tears and the lion is free.",
+    scene:sc("day",[["🦁",62,12,28,"bob"],["🐭",30,12,14,"hop"],["🕸️",30,24,18],["✨",46,52,10,"twinkle"]])},
+   {de:"Der Löwe sagt: „Danke, kleine Maus!“ Jetzt sind sie Freunde.",en:"The lion says: “Thank you, little mouse!” Now they are friends.",
+    scene:sc("day",[["🦁",34,12,30,"bob"],["🐭",70,12,18,"bob"],["❤️",52,58,10,"float"],["☀️",88,68,12,"float"]])},
+   {de:"Die Lehre: Auch kleine Freunde können große Hilfe sein.",en:"The moral: Even small friends can be a great help.",
+    scene:sc("day",[["🏆",50,40,26,"float"],["🦁",30,12,22,"bob"],["🐭",70,12,14,"bob"],["⭐",18,66,8,"twinkle"],["⭐",84,64,8,"twinkle"]])}
+   ],
+   quiz:[
+    {q:"Wer hilft dem Löwen?",en:"Who helps the lion?",choices:[["🐭","Maus","mouse"],["🐰","Hase","rabbit"],["🐻","Bär","bear"]],ok:0},
+    {q:"Wo ist der Löwe gefangen?",en:"Where is the lion trapped?",choices:[["🕸️","im Netz","in a net"],["🏠","im Haus","in a house"],["🌳","im Baum","in a tree"]],ok:0}
+   ]},
+ { id:"ameise", title:"Die Ameise und die Grille", en:"The Ant and the Grasshopper", fable:true,
+   words:["Ameise","Sonne","Schnee","Haus","Brot"],
+   pages:[
+   {de:"Es ist Sommer. Die Sonne scheint warm. Die Ameise arbeitet fleißig.",en:"It is summer. The sun is shining warmly. The ant works hard.",
+    scene:sc("day",[["☀️",84,66,16,"float"],["🐜",40,12,18,"bob"],["🌾",16,8,14,"sway"],["🌾",70,8,14,"sway"]])},
+   {de:"Sie trägt Körner in ihr Haus. „Bald kommt der Winter“, sagt sie.",en:"She carries grains to her home. “Winter is coming soon,” she says.",
+    scene:sc("day",[["🐜",34,12,16,"bob"],["🌾",50,24,10,"float"],["🏠",78,12,22],["💬",30,46,10,"float"]])},
+   {de:"Die Grille singt und spielt Geige. „Komm, spiel mit mir!“",en:"The grasshopper sings and plays the violin. “Come and play with me!”",
+    scene:sc("day",[["🦗",50,12,22,"bob"],["🎻",66,24,14,"float"],["🎶",30,56,10,"float"],["🎶",80,60,10,"float"],["🌼",14,6,8]])},
+   {de:"„Ich habe keine Zeit“, sagt die Ameise. „Ich sammle Essen für den Winter.“",en:"“I have no time,” says the ant. “I am collecting food for winter.”",
+    scene:sc("day",[["🐜",30,12,18,"bob"],["🦗",72,12,18,"bob"],["💬",30,46,10,"float"],["🌾",50,8,12,"sway"]])},
+   {de:"Die Grille lacht. „Der Winter ist noch weit weg!“ Sie singt weiter.",en:"The grasshopper laughs. “Winter is far away!” She keeps on singing.",
+    scene:sc("day",[["🦗",50,12,24,"bob"],["🎶",30,54,10,"float"],["🎶",74,58,10,"float"],["☀️",86,68,12,"float"]])},
+   {de:"Dann kommt der Winter. Es schneit. Es ist sehr kalt.",en:"Then winter comes. It snows. It is very cold.",
+    scene:sc("snow",[["❄️",20,60,8,"fall"],["❄️",44,64,8,"fall"],["❄️",70,58,8,"fall"],["🌲",14,14,26,"sway"],["🌲",88,14,26,"sway"],["🥶",50,16,16,"bob"]])},
+   {de:"Die Grille hat Hunger. Sie hat kein Essen und kein Haus.",en:"The grasshopper is hungry. She has no food and no home.",
+    scene:sc("snow",[["🦗",50,12,22,"bob"],["❄️",24,58,8,"fall"],["❄️",72,62,8,"fall"],["😢",64,44,10,"float"],["🌲",90,14,24,"sway"]])},
+   {de:"Sie klopft bei der Ameise an. „Bitte, hast du etwas zu essen?“",en:"She knocks at the ant’s door. “Please, do you have something to eat?”",
+    scene:sc("snow",[["🏠",66,12,30],["🦗",24,12,18,"bob"],["🚪",80,12,10],["💬",32,46,10,"float"]])},
+   {de:"Die Ameise hilft ihr. Die Grille sagt: „Danke! Nächstes Jahr arbeite ich auch.“",en:"The ant helps her. The grasshopper says: “Thank you! Next year I will work too.”",
+    scene:sc("warm",[["🐜",30,12,18,"bob"],["🦗",70,12,18,"bob"],["🍞",50,34,10,"float"],["❤️",50,58,9,"float"]])},
+   {de:"Die Lehre: Arbeite zuerst, dann kannst du spielen.",en:"The moral: Work first, then you can play.",
+    scene:sc("day",[["🏆",50,40,26,"float"],["🐜",34,12,16,"bob"],["🦗",68,12,16,"bob"],["⭐",18,66,8,"twinkle"],["⭐",84,64,8,"twinkle"]])}
+   ],
+   quiz:[
+    {q:"Wer arbeitet fleißig?",en:"Who works hard?",choices:[["🐜","Ameise","ant"],["🦗","Grille","grasshopper"],["🐝","Biene","bee"]],ok:0},
+    {q:"Was macht die Grille im Sommer?",en:"What does the grasshopper do in summer?",choices:[["🎻","Sie spielt Geige.","She plays the violin."],["🌾","Sie sammelt Körner.","She collects grain."],["😴","Sie schläft.","She sleeps."]],ok:0}
+   ]},
+ { id:"wolf", title:"Der Hirtenjunge und der Wolf", en:"The Boy Who Cried Wolf", fable:true,
+   words:["Schaf","Wolf","Berg","Haus","Kind"],
+   pages:[
+   {de:"Ein Junge hütet Schafe auf dem Berg. Er ist ganz allein und ihm ist langweilig.",en:"A boy watches sheep on the hill. He is all alone and he is bored.",
+    scene:sc("day",[["⛰️",74,12,40],["🐑",20,12,14,"bob"],["🐑",38,12,12,"bob"],["🧒",52,12,20,"bob"],["☁️",24,70,14,"drift"]])},
+   {de:"Da ruft er: „Hilfe! Ein Wolf! Ein Wolf kommt!“",en:"Then he shouts: “Help! A wolf! A wolf is coming!”",
+    scene:sc("day",[["🧒",40,12,24,"hop"],["📢",62,44,12,"float"],["🐑",80,12,14,"bob"],["❗",30,58,9,"float"]])},
+   {de:"Die Leute aus dem Dorf rennen zu ihm. Aber es gibt keinen Wolf. Der Junge lacht.",en:"The villagers run to him. But there is no wolf. The boy laughs.",
+    scene:sc("day",[["🏘️",20,26,26],["👨",52,12,16,"hop"],["👩",68,12,16,"hop"],["🧒",86,12,16,"bob"],["😂",86,40,8,"float"]])},
+   {de:"Die Leute sind sauer und gehen nach Hause.",en:"The villagers are angry and go back home.",
+    scene:sc("day",[["🏘️",22,26,26],["👨",50,12,16,"bob"],["👩",68,12,16,"bob"],["😠",58,42,9,"float"],["🧒",90,12,12,"bob"]])},
+   {de:"Am nächsten Tag ruft der Junge wieder: „Wolf! Wolf!“ Wieder kommen alle. Wieder ist da kein Wolf.",en:"The next day the boy shouts again: “Wolf! Wolf!” Again everyone comes. Again there is no wolf.",
+    scene:sc("day",[["🧒",30,12,22,"hop"],["📢",52,44,10,"float"],["👨",66,12,14,"hop"],["👩",82,12,14,"hop"],["🐑",14,12,10]])},
+   {de:"Am Abend kommt wirklich ein Wolf! Der Junge schreit: „Hilfe! Ein Wolf! Bitte kommt!“",en:"In the evening a wolf really comes! The boy screams: “Help! A wolf! Please come!”",
+    scene:sc("sunset",[["🌅",50,44,36,"float"],["🐺",76,12,22,"bob"],["🧒",30,12,22,"hop"],["😱",30,42,10,"float"],["🐑",52,12,10]])},
+   {de:"Aber diesmal glaubt ihm niemand. „Das ist wieder ein Spaß“, denken die Leute.",en:"But this time nobody believes him. “It is another joke,” the villagers think.",
+    scene:sc("sunset",[["🏘️",30,26,28],["💭",62,50,12,"float"],["🙄",62,54,8,"float"],["👨",74,12,16,"bob"],["🌅",88,50,20,"float"]])},
+   {de:"Der Wolf läuft hinter den Schafen her. Der Junge weint: „Ich sage nie wieder eine Lüge!“",en:"The wolf chases after the sheep. The boy cries: “I will never tell a lie again!”",
+    scene:sc("night",[["🌙",80,66,14,"float"],["🐺",70,12,22,"hop"],["🐑",40,12,12,"hop"],["🐑",24,12,12,"hop"],["🧒",86,12,14,"bob"],["😢",86,32,8,"float"]])},
+   {de:"Zum Glück finden die Leute am Morgen alle Schafe wieder. Der Junge sagt von nun an immer die Wahrheit.",en:"Luckily the villagers find all the sheep again in the morning. From then on the boy always tells the truth.",
+    scene:sc("day",[["☀️",84,66,14,"float"],["🐑",22,12,12,"bob"],["🐑",40,12,12,"bob"],["🐑",58,12,12,"bob"],["🧒",78,12,18,"bob"],["❤️",78,40,8,"float"]])},
+   {de:"Die Lehre: Wer lügt, dem glaubt man nicht.",en:"The moral: Nobody believes a liar, even when he tells the truth.",
+    scene:sc("day",[["🏆",50,40,26,"float"],["🧒",50,12,18,"bob"],["⭐",20,66,8,"twinkle"],["⭐",82,64,8,"twinkle"]])}
+   ],
+   quiz:[
+    {q:"Was hütet der Junge?",en:"What does the boy watch over?",choices:[["🐑","Schafe","sheep"],["🐮","Kühe","cows"],["🐴","Pferde","horses"]],ok:0},
+    {q:"Wer kommt am Abend wirklich?",en:"Who really comes in the evening?",choices:[["🐺","der Wolf","the wolf"],["🐻","der Bär","the bear"],["🦊","der Fuchs","the fox"]],ok:0}
+   ]},
+ { id:"trauben", title:"Der Fuchs und die Trauben", en:"The Fox and the Grapes", fable:true,
+   words:["Fuchs","Baum","Traube","Wald","Sonne"],
+   pages:[
+   {de:"Ein Fuchs geht durch den Wald. Es ist heiß und er hat großen Durst.",en:"A fox walks through the forest. It is hot and he is very thirsty.",
+    scene:sc("day",[["☀️",84,66,18,"float"],["🦊",44,12,24,"bob"],["🌲",12,14,26,"sway"],["🌲",90,14,24,"sway"],["💧",62,38,8,"float"]])},
+   {de:"Da sieht er Trauben. Sie hängen hoch an einem Baum. Sie sind dick und süß.",en:"Then he sees grapes. They hang high up in a tree. They are plump and sweet.",
+    scene:sc("day",[["🌳",66,10,52,"sway"],["🍇",64,52,12,"float"],["🍇",74,46,10,"float"],["🦊",22,12,22,"bob"],["👀",24,40,8,"float"]])},
+   {de:"Der Fuchs springt hoch. Er kann die Trauben nicht erreichen.",en:"The fox jumps up. He cannot reach the grapes.",
+    scene:sc("day",[["🌳",66,10,52,"sway"],["🍇",66,52,12,"float"],["🦊",36,22,22,"hop"],["💨",44,16,10,"drift"]])},
+   {de:"Er springt noch einmal und noch einmal. Aber die Trauben sind zu hoch.",en:"He jumps again and again. But the grapes are too high.",
+    scene:sc("day",[["🌳",66,10,52,"sway"],["🍇",66,52,12,"float"],["🦊",34,26,22,"hop"],["🔁",48,40,10,"float"]])},
+   {de:"Müde setzt er sich hin. „Diese Trauben sind sicher sauer“, sagt er.",en:"Tired, he sits down. “These grapes are surely sour,” he says.",
+    scene:sc("day",[["🌳",70,10,48,"sway"],["🍇",70,50,10,"float"],["🦊",34,12,24,"bob"],["😮‍💨",34,42,8,"float"],["💬",54,38,9,"float"]])},
+   {de:"Dann geht der Fuchs weg. Er weiß: Die Trauben waren nicht sauer. Er konnte sie nur nicht erreichen.",en:"Then the fox walks away. He knows: the grapes were not sour. He just could not reach them.",
+    scene:sc("sunset",[["🌅",50,44,34,"float"],["🦊",30,12,22,"bob"],["🌳",80,10,44,"sway"],["🍇",80,46,8,"float"]])},
+   {de:"Die Lehre: Wer etwas nicht bekommt, soll es nicht schlechtreden.",en:"The moral: Do not pretend something is bad just because you cannot have it.",
+    scene:sc("day",[["🏆",50,40,26,"float"],["🦊",50,12,18,"bob"],["⭐",20,66,8,"twinkle"],["⭐",82,64,8,"twinkle"]])}
+   ],
+   quiz:[
+    {q:"Was will der Fuchs essen?",en:"What does the fox want to eat?",choices:[["🍇","Trauben","grapes"],["🍎","Äpfel","apples"],["🍌","Bananen","bananas"]],ok:0},
+    {q:"Wo hängen die Trauben?",en:"Where are the grapes?",choices:[["⬆️","hoch oben","high up"],["⬇️","ganz unten","very low"],["🏠","im Haus","in the house"]],ok:0}
+   ]},
+ { id:"schweine", title:"Die drei kleinen Schweinchen", en:"The Three Little Pigs", fable:true,
+   words:["Schwein","Wolf","Haus","Wald","Stroh"],
+   pages:[
+   {de:"Es waren einmal drei kleine Schweinchen. Jedes will ein Haus bauen.",en:"Once upon a time there were three little pigs. Each one wanted to build a house.",
+    scene:sc("day",[["🐷",26,12,20,"bob"],["🐷",50,12,20,"bob"],["🐷",74,12,20,"bob"],["☀️",86,68,12,"float"],["🌳",10,14,22,"sway"]])},
+   {de:"Das erste Schwein baut ein Haus aus Stroh. Das geht schnell.",en:"The first pig builds a house of straw. That is quick.",
+    scene:sc("day",[["🐷",24,12,20,"bob"],["🏚️",66,12,32],["🌾",44,10,12,"sway"],["🌾",90,10,12,"sway"]])},
+   {de:"Das zweite Schwein baut ein Haus aus Holz. Das geht auch schnell.",en:"The second pig builds a house of wood. That is quick too.",
+    scene:sc("day",[["🐷",24,12,20,"bob"],["🏡",66,12,32],["🌳",90,14,20,"sway"]])},
+   {de:"Das dritte Schwein baut ein Haus aus Steinen. Das dauert lange. Aber es ist stark.",en:"The third pig builds a house of bricks. That takes a long time. But it is strong.",
+    scene:sc("day",[["🐷",24,12,20,"bob"],["🏰",66,12,32],["🧱",44,10,10],["💪",24,44,9,"float"]])},
+   {de:"Da kommt ein großer Wolf. Er klopft an das Strohhaus. „Lass mich rein!“",en:"Then a big wolf comes. He knocks at the straw house. “Let me in!”",
+    scene:sc("day",[["🏚️",66,12,32],["🐺",30,12,26,"bob"],["💬",46,50,10,"float"],["🌲",90,14,22,"sway"]])},
+   {de:"„Nein!“, sagt das Schwein. Der Wolf pustet: Puuuh! Das Strohhaus fällt um. Das Schwein rennt zum Holzhaus.",en:"“No!” says the pig. The wolf huffs and puffs: Whoosh! The straw house falls down. The pig runs to the wooden house.",
+    scene:sc("day",[["🐺",24,12,24,"bob"],["💨",44,34,16,"drift"],["🌾",70,10,18,"drift"],["🐷",84,12,14,"hop"],["🏡",92,12,10]])},
+   {de:"Der Wolf pustet wieder. Das Holzhaus fällt um. Beide Schweine rennen zum Steinhaus.",en:"The wolf huffs and puffs again. The wooden house falls down. Both pigs run to the brick house.",
+    scene:sc("day",[["🐺",22,12,24,"bob"],["💨",42,34,16,"drift"],["🐷",66,12,14,"hop"],["🐷",76,12,14,"hop"],["🏰",92,12,16]])},
+   {de:"Der Wolf pustet und pustet. Aber das Steinhaus steht fest!",en:"The wolf huffs and puffs. But the brick house stands firm!",
+    scene:sc("day",[["🐺",22,12,24,"hop"],["💨",42,34,16,"drift"],["🏰",72,12,36],["💪",72,56,10,"float"]])},
+   {de:"Der Wolf ist müde und gibt auf. Er läuft weit weg in den Wald.",en:"The wolf is tired and gives up. He runs far away into the forest.",
+    scene:sc("day",[["🐺",34,12,22,"hop"],["💦",34,44,8,"float"],["🌲",70,14,30,"sway"],["🌲",90,14,26,"sway"],["🏰",12,12,16]])},
+   {de:"Die drei Schweinchen sind froh. Sie leben glücklich im Steinhaus.",en:"The three little pigs are happy. They live happily in the brick house.",
+    scene:sc("day",[["🏰",50,12,30],["🐷",22,12,16,"bob"],["🐷",78,12,16,"bob"],["🐷",50,40,10,"bob"],["❤️",50,64,9,"float"],["☀️",88,70,12,"float"]])},
+   {de:"Die Lehre: Gute Arbeit lohnt sich.",en:"The moral: Hard work pays off.",
+    scene:sc("day",[["🏆",50,40,26,"float"],["🐷",50,12,18,"bob"],["⭐",20,66,8,"twinkle"],["⭐",82,64,8,"twinkle"]])}
+   ],
+   quiz:[
+    {q:"Aus was ist das dritte Haus?",en:"What is the third house made of?",choices:[["🧱","Steinen","bricks"],["🌾","Stroh","straw"],["🌳","Holz","wood"]],ok:0},
+    {q:"Wer pustet die Häuser um?",en:"Who blows the houses down?",choices:[["🐺","der Wolf","the wolf"],["🐻","der Bär","the bear"],["🐮","die Kuh","the cow"]],ok:0}
    ]}
 ];
-/* Traditional German nursery rhymes and children's songs (public domain, first verses). */
-const RHYMES = [
- { id:"entchen", kind:"reim", title:"Alle meine Entchen", en:"All my little ducklings",
-   pages:[
-   {de:"Alle meine Entchen\nschwimmen auf dem See,\nschwimmen auf dem See,\nKöpfchen in das Wasser,\nSchwänzchen in die Höh’.",
-    en:"All my little ducklings swim on the lake, heads in the water, tails up high.",
-    scene:sc("lake",[["🦆",24,22,16,"bob"],["🦆",50,18,18,"bob"],["🦆",76,22,16,"bob"],["☀️",86,66,14,"float"],["🌿",8,18,10,"sway"]])},
-   {de:"Alle meine Täubchen\ngurren auf dem Dach,\ngurren auf dem Dach,\nfliegt eins in die Lüfte,\nfliegen alle nach.",
-    en:"All my little doves coo on the roof; when one flies into the air, all fly after it.",
-    scene:sc("day",[["🏠",50,12,34],["🕊️",36,56,14,"fly"],["🕊️",58,62,14,"fly"],["🕊️",76,52,12,"fly"],["☁️",22,70,14,"drift"]])}
-   ]},
- { id:"haenschen", kind:"reim", title:"Hänschen klein", en:"Little Hans",
-   pages:[
-   {de:"Hänschen klein\nging allein\nin die weite Welt hinein.",
-    en:"Little Hans went out alone into the wide world.",
-    scene:sc("day",[["🌍",70,50,28,"float"],["🧒",34,14,24,"bob"],["🎩",34,40,9,"float"],["🌳",90,16,22,"sway"],["🛣️",50,3,30]])},
-   {de:"Stock und Hut\nsteht ihm gut,\nist gar wohlgemut.",
-    en:"Stick and hat suit him well; he is in a cheerful mood.",
-    scene:sc("day",[["🎩",50,44,14,"float"],["🧒",34,14,24,"bob"],["😊",66,50,10,"float"],["🌳",90,16,22,"sway"],["🌿",14,8,12,"sway"]])},
-   {de:"Aber Mama weinet sehr,\nhat ja nun kein Hänschen mehr!\n„Wünsch dir Glück!“\nsagt ihr Blick,\n„Kehr bald wieder heim zurück!“",
-    en:"But Mum cries a lot; she has no Hans any more! “Wish yourself luck!” says her look, “Come back home soon!”",
-    scene:sc("warm",[["👩",36,10,28,"bob"],["😢",36,42,9,"float"],["🏠",78,12,26],["❤️",58,56,9,"float"]])}
-   ]},
- { id:"kuchen", kind:"reim", title:"Backe, backe Kuchen", en:"Bake, bake a cake",
-   pages:[
-   {de:"Backe, backe Kuchen,\nder Bäcker hat gerufen.\nWer will guten Kuchen backen,\nder muss haben sieben Sachen:",
-    en:"Bake, bake a cake, the baker has called. Whoever wants to bake a good cake needs seven things:",
-    scene:sc("warm",[["👨",26,10,28,"bob"],["🍰",60,16,22,"bob"],["🔔",44,56,10,"float"],["🥖",84,16,14]])},
-   {de:"Eier und Schmalz,\nButter und Salz,\nMilch und Mehl,\nSafran macht den Kuchen gehl!\nSchieb, schieb in den Ofen rein!",
-    en:"Eggs and lard, butter and salt, milk and flour; saffron makes the cake yellow! Push, push it into the oven!",
-    scene:sc("warm",[["🥚",14,18,11,"float"],["🧂",30,18,11,"float"],["🥛",46,18,11,"float"],["🌾",62,18,11,"float"],["🔥",84,16,14,"sway"],["🍰",84,36,10,"bob"]])}
-   ]},
- { id:"kuckuck", kind:"reim", title:"Kuckuck, Kuckuck", en:"Cuckoo, cuckoo",
-   pages:[
-   {de:"Kuckuck, Kuckuck, ruft’s aus dem Wald.\nLasset uns singen,\ntanzen und springen!\nFrühling, Frühling wird es nun bald.",
-    en:"“Cuckoo, cuckoo,” it calls from the forest. Let us sing, dance and jump! Spring, spring will soon be here.",
-    scene:sc("day",[["🌲",20,14,32,"sway"],["🌲",84,14,30,"sway"],["🐦",50,40,16,"bob"],["🌷",30,6,9],["🌸",56,6,9],["🌼",72,6,9],["🎶",50,66,10,"float"]])}
-   ]},
- { id:"summ", kind:"reim", title:"Summ, summ, summ", en:"Buzz, buzz, buzz",
-   pages:[
-   {de:"Summ, summ, summ!\nBienchen, summ herum!\nEi, wir tun dir nichts zuleide,\nflieg nur aus in Wald und Heide.\nSumm, summ, summ!\nBienchen, summ herum!",
-    en:"Buzz, buzz, buzz! Little bee, buzz around! Oh, we will not hurt you; just fly out to the forest and the heath.",
-    scene:sc("day",[["🐝",34,46,12,"fly"],["🐝",62,56,10,"fly"],["🌻",24,8,16,"sway"],["🌸",52,6,10],["🌼",78,8,12,"sway"],["🌳",90,16,22,"sway"],["☀️",86,68,12,"float"]])}
-   ]},
- { id:"voegel", kind:"reim", title:"Alle Vögel sind schon da", en:"All the birds are here",
-   pages:[
-   {de:"Alle Vögel sind schon da,\nalle Vögel, alle!\nWelch ein Singen, Musizieren,",
-    en:"All the birds are already here, all the birds! What singing and making of music,",
-    scene:sc("day",[["🌳",50,12,50,"sway"],["🐦",36,56,10,"bob"],["🐦",52,66,10,"bob"],["🐦",66,52,10,"bob"],["🐦",20,40,10,"fly"],["🌸",86,6,9]])},
-   {de:"Pfeifen, Zwitschern, Tirilieren!\nFrühling will nun einmarschieren,\nkommt mit Sang und Schalle.",
-    en:"whistling, chirping, warbling! Spring wants to march in now; it comes with song and sound.",
-    scene:sc("day",[["🎶",30,64,10,"float"],["🎶",70,60,10,"float"],["🐦",50,40,16,"bob"],["🌷",26,6,10],["🌼",50,6,10],["🌸",76,6,10],["☀️",86,68,14,"float"]])}
-   ]},
- { id:"grube", kind:"reim", title:"Häschen in der Grube", en:"Little bunny in the hole",
-   pages:[
-   {de:"Häschen in der Grube\nsaß und schlief,\nsaß und schlief.\nArmes Häschen, bist du krank,\ndass du nicht mehr hüpfen kannst?\nHäschen, hüpf, Häschen, hüpf!",
-    en:"Little bunny in the hole sat and slept. Poor little bunny, are you ill, that you cannot hop any more? Bunny, hop, bunny, hop!",
-    scene:sc("day",[["🕳️",50,6,20],["🐰",50,12,22,"hop"],["💤",64,34,9,"float"],["🌿",20,8,12,"sway"],["🌿",82,8,12,"sway"]])}
-   ]},
- { id:"maennlein", kind:"reim", title:"Ein Männlein steht im Walde", en:"A little man stands in the forest",
-   pages:[
-   {de:"Ein Männlein steht im Walde\nganz still und stumm,\nes hat von lauter Purpur\nein Mäntlein um.",
-    en:"A little man stands in the forest, quite still and silent; he wears a little coat of pure purple.",
-    scene:sc("day",[["🌲",14,14,28,"sway"],["🌲",86,14,30,"sway"],["🌲",36,14,22,"sway"],["🧙",58,12,22,"bob"]])},
-   {de:"Sagt, wer mag das Männlein sein,\ndas da steht im Wald allein\nmit dem purpurroten Mäntelein?",
-    en:"Tell me, who can the little man be, who stands there in the forest alone in his little purple-red coat?",
-    scene:sc("day",[["❓",50,60,14,"float"],["🧙",50,12,24,"bob"],["🌲",14,14,28,"sway"],["🌲",88,14,28,"sway"],["🍄",70,6,10]])}
-   ]},
- { id:"jakob", kind:"reim", title:"Bruder Jakob", en:"Brother Jacob",
-   pages:[
-   {de:"Bruder Jakob, Bruder Jakob,\nschläfst du noch? Schläfst du noch?\nHörst du nicht die Glocken?\nHörst du nicht die Glocken?\nDing, dang, dong. Ding, dang, dong.",
-    en:"Brother Jacob, Brother Jacob, are you still sleeping? Do you not hear the bells? Ding, dang, dong.",
-    scene:sc("warm",[["🛏️",40,10,34],["🧔",40,34,12,"bob"],["💤",52,56,9,"float"],["🔔",78,36,14,"sway"],["🔔",90,28,10,"sway"]])}
-   ]},
- { id:"vogel", kind:"reim", title:"Kommt ein Vogel geflogen", en:"A bird comes flying",
-   pages:[
-   {de:"Kommt ein Vogel geflogen,\nsetzt sich nieder auf mein Fuß,\nhat ein Zettel im Schnabel,\nvon der Mutter einen Gruß.",
-    en:"A bird comes flying, sits down on my foot, has a note in its beak, a greeting from Mother.",
-    scene:sc("day",[["🐦",56,34,14,"fly"],["✉️",70,50,8,"float"],["🧒",36,14,22,"bob"],["☀️",86,68,12,"float"],["🌳",90,16,22,"sway"]])}
-   ]},
- { id:"schlaf", kind:"reim", title:"Schlaf, Kindlein, schlaf", en:"Sleep, little child, sleep",
-   pages:[
-   {de:"Schlaf, Kindlein, schlaf!\nDer Vater hüt’ die Schaf.\nDie Mutter schüttelt’s Bäumelein,\nda fällt herab ein Träumelein.\nSchlaf, Kindlein, schlaf!",
-    en:"Sleep, little child, sleep! Father watches the sheep. Mother shakes the little tree, and a little dream falls down. Sleep, little child, sleep!",
-    scene:sc("night",[["🌙",80,66,14,"float"],["⭐",20,70,6,"twinkle"],["🐑",20,14,14,"bob"],["🐑",38,12,12,"bob"],["🌳",74,14,26,"sway"],["💭",56,48,12,"float"],["👶",56,12,16,"bob"]])}
-   ]},
- { id:"abend", kind:"reim", title:"Guten Abend, gut’ Nacht", en:"Good evening, good night",
-   pages:[
-   {de:"Guten Abend, gut’ Nacht,\nmit Rosen bedacht,\nmit Näglein besteckt,\nschlüpf unter die Deck’.\nMorgen früh, wenn Gott will,\nwirst du wieder geweckt.",
-    en:"Good evening, good night, covered with roses, decorated with little carnations; slip under the covers. Tomorrow morning, God willing, you will be woken again.",
-    scene:sc("night",[["🌙",78,66,14,"float"],["⭐",24,72,6,"twinkle"],["⭐",46,64,5,"twinkle"],["🛏️",50,10,40],["👶",50,34,12,"bob"],["🌹",18,14,10,"sway"],["🌹",86,14,10,"sway"]])}
-   ]},
- { id:"fuchs", kind:"reim", title:"Fuchs, du hast die Gans gestohlen", en:"Fox, you have stolen the goose",
-   pages:[
-   {de:"Fuchs, du hast die Gans gestohlen,\ngib sie wieder her!\nGib sie wieder her!\nSonst wird dich der Jäger holen\nmit dem Schießgewehr.",
-    en:"Fox, you have stolen the goose, give it back! Give it back! Otherwise the hunter will come and get you with his rifle.",
-    scene:sc("day",[["🦊",30,12,22,"hop"],["🦆",68,12,18,"bob"],["🌳",90,16,24,"sway"],["💬",48,56,10,"float"],["🌿",10,8,12,"sway"]])}
-   ]},
- { id:"regnet", kind:"reim", title:"Es regnet, es regnet", en:"It rains, it rains",
-   pages:[
-   {de:"Es regnet, es regnet,\nes regnet seinen Lauf,\nund wenn’s genug geregnet hat,\ndann hört es wieder auf.",
-    en:"It rains, it rains, it rains its course, and when it has rained enough, then it stops again.",
-    scene:sc("rain",[["☁️",30,68,22,"drift"],["☁️",72,72,20,"drift"],["💧",24,54,4,"fall"],["💧",44,58,4,"fall"],["💧",62,56,4,"fall"],["💧",80,60,4,"fall"],["☂️",40,12,22,"bob"],["🐸",72,12,16,"hop"]])}
-   ]},
- { id:"mond", kind:"reim", title:"Der Mond ist aufgegangen", en:"The moon has risen",
-   pages:[
-   {de:"Der Mond ist aufgegangen,\ndie goldnen Sternlein prangen\nam Himmel hell und klar;\nder Wald steht schwarz und schweiget,\nund aus den Wiesen steiget\nder weiße Nebel wunderbar.",
-    en:"The moon has risen, the little golden stars shine bright and clear in the sky; the forest stands black and silent, and from the meadows the white fog rises wonderfully.",
-    scene:sc("night",[["🌕",70,52,24,"float"],["⭐",22,66,6,"twinkle"],["⭐",40,74,5,"twinkle"],["⭐",52,58,6,"twinkle"],["🌲",12,14,26,"sway"],["🌲",36,14,22,"sway"],["🌲",90,14,28,"sway"],["🌫️",56,10,26,"drift"]])}
-   ]},
- { id:"sternlein", kind:"reim", title:"Weißt du, wie viel Sternlein stehen", en:"Do you know how many little stars",
-   pages:[
-   {de:"Weißt du, wie viel Sternlein stehen\nan dem blauen Himmelszelt?\nWeißt du, wie viel Wolken gehen\nweithin über alle Welt?",
-    en:"Do you know how many little stars stand in the blue vault of the sky? Do you know how many clouds travel far over all the world?",
-    scene:sc("night",[["⭐",20,60,8,"twinkle"],["⭐",38,70,6,"twinkle"],["⭐",56,58,9,"twinkle"],["⭐",74,72,6,"twinkle"],["⭐",86,56,7,"twinkle"],["☁️",30,38,18,"drift"],["☁️",70,34,20,"drift"],["🌙",50,14,14,"float"]])}
-   ]},
- { id:"polizei", kind:"reim", title:"Eins, zwei, Polizei", en:"One, two, police",
-   pages:[
-   {de:"Eins, zwei, Polizei,\ndrei, vier, Offizier,\nfünf, sechs, alte Hex’,",
-    en:"One, two, police; three, four, officer; five, six, old witch,",
-    scene:sc("day",[["🚓",30,12,24,"bob"],["🧙",68,12,22,"bob"],["1️⃣",16,60,10,"float"],["2️⃣",34,66,10,"float"],["3️⃣",52,60,10,"float"],["4️⃣",70,66,10,"float"],["5️⃣",86,60,10,"float"]])},
-   {de:"sieben, acht, gute Nacht,\nneun, zehn, schlafen gehn.",
-    en:"seven, eight, good night; nine, ten, going to sleep.",
-    scene:sc("night",[["🌙",78,66,14,"float"],["🛏️",40,10,34],["😴",40,34,12,"bob"],["7️⃣",18,64,9,"float"],["8️⃣",34,70,9,"float"],["9️⃣",56,68,9,"float"],["🔟",76,40,9,"float"]])}
-   ]},
- { id:"wandern", kind:"reim", title:"Das Wandern ist des Müllers Lust", en:"Hiking is the miller’s joy",
-   pages:[
-   {de:"Das Wandern ist des Müllers Lust,\ndas Wandern!\nDas Wandern ist des Müllers Lust,\ndas Wandern!",
-    en:"Hiking is the miller’s joy, hiking! Hiking is the miller’s joy, hiking!",
-    scene:sc("day",[["⛰️",74,12,36],["🚶",30,14,22,"bob"],["🌾",12,8,12,"sway"],["🌾",48,8,12,"sway"],["☀️",86,68,12,"float"],["🌳",92,16,22,"sway"]])},
-   {de:"Das muss ein schlechter Müller sein,\ndem niemals fiel das Wandern ein,\ndas Wandern.",
-    en:"He must be a bad miller who never thought of hiking, hiking.",
-    scene:sc("day",[["🏠",72,12,30],["🚶",30,14,22,"bob"],["🌾",12,8,12,"sway"],["💭",44,50,12,"float"],["☀️",86,68,12,"float"]])}
-   ]},
- { id:"hopp", kind:"reim", title:"Hopp, hopp, hopp", en:"Hop, hop, hop",
-   pages:[
-   {de:"Hopp, hopp, hopp,\nPferdchen, lauf Galopp!\nÜber Stock und über Steine,\naber brich dir nicht die Beine!\nHopp, hopp, hopp,\nPferdchen, lauf Galopp!",
-    en:"Hop, hop, hop, little horse, gallop! Over sticks and over stones, but do not break your legs! Hop, hop, hop, little horse, gallop!",
-    scene:sc("day",[["🏇",50,12,30,"hop"],["🌿",14,8,12,"sway"],["🌳",90,16,24,"sway"],["☀️",86,68,12,"float"],["💨",24,30,12,"drift"]])}
-   ]},
- { id:"baum", kind:"reim", title:"Auf einem Baum ein Kuckuck", en:"A cuckoo in a tree",
-   pages:[
-   {de:"Auf einem Baum ein Kuckuck,\nsim sa la dim, bam ba,\nsa la du, sa la dim,\nauf einem Baum ein Kuckuck saß.",
-    en:"A cuckoo sat in a tree (the middle lines are just fun sounds, like “la la la”).",
-    scene:sc("day",[["🌳",50,12,50,"sway"],["🐦",50,56,14,"bob"],["🎶",26,60,10,"float"],["🎶",76,64,10,"float"],["☀️",88,70,12,"float"]])}
-   ]}
-];
-
-/* ---- Melodies for sing-along (note names: c = middle C, c' = one octave up, g, = one octave down; numbers = note length) ---- */
-const TUNE_ENTCHEN = {bpm:96, notes:"c4 d e f g2 g a4 a a a g1 a4 a a a g1 f4 f f f e2 e d4 d d d c1",
-  nw:[2,2,2, 2,1,1,1, 2,1,1,1, 2,1,1,2, 2,1,1,1]};
-const TUNE_TAEUBCHEN = {bpm:96, notes:TUNE_ENTCHEN.notes,
-  nw:[2,2,2, 2,1,1,1, 2,1,1,1, 1,1,1,1,2, 2,2,1]};
-const TUNE_JAKOB = {bpm:112, notes:"c4 d e c c d e c e f g2 e4 f g2 g8 a g f e4 c g8 a g f e4 c c4 g, c2 c4 g, c2",
-  nw:[2,2,2,2, 1,1,1,1,1,1, 1,1,1,1,2, 1,1,1,1,2, 1,1,1,1,1,1]};
-const TUNE_VOEGEL1 = {bpm:96, notes:"c4. e8 g4 c'4 a4 c'8 a8 g2 f4. a8 e4 c d2 c2 g4 g f f e g8 e d2",
-  nw:[2,2,1,2,1, 2,2,2, 1,1,2,4]};
-const TUNE_VOEGEL2 = {bpm:96, notes:"g4 g f f e g8 e d2 c4. e8 g4 c'4 a4 c'8 a8 g2 f4. g8 e4 c d2 c2",
-  nw:[2,2,4, 2,1,1,4, 1,1,1,1,2]};
-const TUNE_HAENSCHEN = {bpm:100, notes:"g4 e e2 f4 d d2 c4 d e f g g g2",
-  nw:[2,1, 1,2, 1,1,2,1,2]};
-const TUNES = {entchen:[TUNE_ENTCHEN,TUNE_TAEUBCHEN], jakob:[TUNE_JAKOB], voegel:[TUNE_VOEGEL1,TUNE_VOEGEL2], haenschen:[TUNE_HAENSCHEN]};
-RHYMES.forEach(r=>{ const t=TUNES[r.id]; if(t) t.forEach((tu,i)=>{ if(tu) r.pages[i].tune=tu; }); });
+const RHYMES = [];
 const ALL = STORIES.concat(RHYMES);
 const findStory = id => ALL.find(s=>s.id===id);
 const TRAVEL_IDS = ["koffer","zug","auto","flug","strand","berg","hotel","zoo"];
+const FABLE_IDS = ["hase","loewe","ameise","wolf","trauben","schweine"];
 
 /* ============ sound & speech ============ */
 let ac;
@@ -894,13 +901,16 @@ function sfx(k,n){
   }catch(e){}
 }
 const hasTTS = "speechSynthesis" in window;
-let voice=null, sid=0, timers=[];
-function loadVoice(){
-  if(!hasTTS) return;
+let voiceDe=null, voiceEn=null, sid=0, timers=[];
+const WORD_SRC="[A-Za-zÄÖÜäöüß]+(?:['’][A-Za-zÄÖÜäöüß]+)*";
+function pickVoice(prefix,saved){
   const vs=speechSynthesis.getVoices();
-  voice = vs.find(v=>/^de[-_]/i.test(v.lang)&&/google|enhanced|premium|natural/i.test(v.name)) || vs.find(v=>/^de([-_]|$)/i.test(v.lang)) || null;
+  if(saved){ const v=vs.find(x=>x.name===saved); if(v) return v; }
+  const re=new RegExp("^"+prefix+"([-_]|$)","i");
+  return vs.find(v=>re.test(v.lang)&&/google|enhanced|premium|natural/i.test(v.name)) || vs.find(v=>re.test(v.lang)) || null;
 }
-if(hasTTS){ loadVoice(); try{ speechSynthesis.onvoiceschanged=loadVoice; }catch(e){} }
+function loadVoice(){ if(!hasTTS) return; voiceDe=pickVoice("de",P.vde); voiceEn=pickVoice("en",P.ven); }
+if(hasTTS){ loadVoice(); try{ speechSynthesis.onvoiceschanged=()=>{ loadVoice(); if(route&&route.name==="settings") render(); }; }catch(e){} }
 function stopSpeak(){
   sid++; timers.forEach(clearTimeout); timers=[];
   try{ stopSing(); }catch(e){}
@@ -908,16 +918,17 @@ function stopSpeak(){
 }
 function say(text,o){
   o=o||{}; stopSpeak(); const my=sid; let ended=false, gotB=false;
+  const en=o.lang==="en", V=en?voiceEn:voiceDe;
   const done=()=>{ if(ended||my!==sid) return; ended=true; if(o.onend) o.onend(); };
-  const words=[]; const re=/[A-Za-zÄÖÜäöüß]+/g; let m; while((m=re.exec(text))) words.push({s:m.index,l:m[0].length});
-  const sp=P.rate/.8;
+  const words=[]; const re=new RegExp(WORD_SRC,"g"); let m; while((m=re.exec(text))) words.push({s:m.index,l:m[0].length});
+  const sp=(o.rate||P.rate)/.8;
   const est=Math.max(900, words.reduce((t,w)=>t+300+60*w.l,0)/sp);
   const hi=i=>{ if(my===sid&&o.onword) o.onword(i); };
   const timed=()=>{ let t=0; words.forEach((w,i)=>{ timers.push(setTimeout(()=>{ if(!gotB) hi(i); },t)); t+=(300+60*w.l)/sp; }); };
   if(!hasTTS){ if(o.onword) timed(); timers.push(setTimeout(done,est)); return; }
   try{
     const u=new SpeechSynthesisUtterance(text);
-    u.lang="de-DE"; if(voice) u.voice=voice; u.rate=o.rate||P.rate; u.pitch=1.05;
+    u.lang=V?V.lang:(en?"en-US":"de-DE"); if(V) u.voice=V; u.rate=o.rate||P.rate; u.pitch=o.pitch||1.05;
     u.onboundary=e=>{
       if(e.name&&e.name!=="word") return;
       gotB=true; const ci=e.charIndex||0; let idx=-1;
@@ -948,10 +959,10 @@ const acts = {};
 function setMain(html){ main.innerHTML=html; fitScenes(); }
 function fitScenes(){ document.querySelectorAll(".scene").forEach(s=>s.style.setProperty("--u",(s.clientWidth/100)+"px")); }
 window.addEventListener("resize",fitScenes);
-function setRoute(n,arg){ stopSpeak(); route={name:n,arg:arg}; window.scrollTo(0,0); }
+function setRoute(n,arg){ if(n!=="book") stopMusic(); stopSpeak(); route={name:n,arg:arg}; window.scrollTo(0,0); }
 function go(n,arg){ setRoute(n,arg); render(); }
 function render(){
-  const v={home:vHome,stories:vStories,rhymes:vRhymes,book:vBook,words:vWords,spell:vSpell,phrases:vPhrases,settings:vSettings}[route.name];
+  const v={home:vHome,stories:vStories,book:vBook,words:vWords,spell:vSpell,phrases:vPhrases,settings:vSettings}[route.name];
   (v||vHome)(route.arg);
 }
 main.addEventListener("click",e=>{
@@ -969,8 +980,9 @@ function sceneHTML(s){
     `<span class="it" style="left:${it[1]}%;bottom:${it[2]}%;--s:${it[3]}"><i class="an ${it[4]||""}" style="animation-delay:-${(i*.37).toFixed(2)}s">${it[0]}</i></span>`).join("")}</div>`;
 }
 function coverBtn(s,flex){
+  const en=P.sl==="en"&&s.kind!=="reim", t1=en?s.en:s.title, t2=en?s.title:s.en;
   return `<button class="cover"${flex===false?' style="flex:none"':''} data-act="story" data-id="${s.id}">${sceneHTML(s.pages[0].scene)}
-    <b>${s.pages.some(p=>p.tune)?"🎵 ":""}${esc(s.title)}${P.tr?`<small>${esc(s.en)}</small>`:""}</b><span class="st">${starsStr(S.stars["story-"+s.id]||0)}</span></button>`;
+    <b>${s.pages.some(p=>p.tune)?"🎵 ":""}${esc(t1)}${P.tr?`<small>${esc(t2)}</small>`:""}</b><span class="st">${starsStr(S.stars["story-"+s.id]||0)}</span></button>`;
 }
 function vHome(){
   const total=Object.values(S.stars).reduce((a,b)=>a+b,0);
@@ -979,9 +991,9 @@ function vHome(){
   <h1 class="hi">Hallo, ${esc(P.name)}! 👋</h1>
   <p class="sub">${lbl("Was möchtest du heute machen?","What would you like to do today?")}</p>
   <h2 class="sec">📚 ${lbl("Geschichten","Stories")}</h2>
-  <div class="covers">${STORIES.map(s=>coverBtn(s)).join("")}</div>
-  <h2 class="sec">🎵 ${lbl("Reime & Lieder","Rhymes & songs")}</h2>
-  <div class="covers">${RHYMES.map(r=>coverBtn(r)).join("")}</div>
+  <div class="covers">${STORIES.filter(s=>!FABLE_IDS.includes(s.id)).map(s=>coverBtn(s)).join("")}</div>
+  <h2 class="sec">🦊 ${lbl("Berühmte Geschichten","Famous stories")}</h2>
+  <div class="covers">${STORIES.filter(s=>FABLE_IDS.includes(s.id)).map(s=>coverBtn(s)).join("")}</div>
   <h2 class="sec">🎒 ${lbl("Üben und spielen","Practise and play")}</h2>
   <div class="grid">
     <button class="tile" style="--c:var(--violet)" data-act="go" data-to="words"><span class="ic">🃏</span><b>${lbl("Wörter & Spiele","Words & games")}</b></button>
@@ -995,26 +1007,25 @@ acts.story = el => go("book",{id:el.dataset.id,reset:true});
 
 /* ============ stories ============ */
 function vStories(){
-  const travel=STORIES.filter(x=>TRAVEL_IDS.includes(x.id)), more=STORIES.filter(x=>!TRAVEL_IDS.includes(x.id));
+  const fab=STORIES.filter(x=>FABLE_IDS.includes(x.id)), travel=STORIES.filter(x=>TRAVEL_IDS.includes(x.id)), more=STORIES.filter(x=>!TRAVEL_IDS.includes(x.id)&&!FABLE_IDS.includes(x.id));
   setMain(`<div class="bar"><button class="back" data-act="go" data-to="home">← ${lbl("Start","Home")}</button><div class="ttl">📚 ${lbl("Geschichten","Stories")}</div></div>
+  <div class="seg">${["de","en"].map(l=>`<button class="${P.sl===l?"on":""}" data-act="sl" data-l="${l}">${l==="de"?"🇩🇪 Deutsch":"🇬🇧 English"}</button>`).join("")}</div>
+  <h2 class="sec">🦊 ${lbl("Berühmte Geschichten","Famous stories")}</h2>
+  <div class="plist">${fab.map(x=>coverBtn(x,false)).join("")}</div>
   <h2 class="sec">✈️ ${lbl("Unterwegs","On the road")}</h2>
   <div class="plist">${travel.map(x=>coverBtn(x,false)).join("")}</div>
   <h2 class="sec">🌙 ${lbl("Mehr Geschichten","More stories")}</h2>
   <div class="plist">${more.map(x=>coverBtn(x,false)).join("")}</div>`);
 }
-function vRhymes(){
-  setMain(`<div class="bar"><button class="back" data-act="go" data-to="home">← ${lbl("Start","Home")}</button><div class="ttl">🎵 ${lbl("Reime & Lieder","Rhymes & songs")}</div></div>
-  <p class="sub">${lbl("Alte Kinderreime und Kinderlieder. 🎵 = mit Melodie zum Mitsingen.","Traditional children’s rhymes and songs. 🎵 = with a tune to sing along.")}</p>
-  <div class="plist">${RHYMES.map(x=>coverBtn(x,false)).join("")}</div>`);
-}
 let B=null;
 function vBook(arg){
   const s=findStory(arg.id);
   if(!B||B.id!==s.id||arg.reset) B={id:s.id,s,p:0,auto:false};
+  if(s.kind==="reim") stopMusic(); else startMusic();
   renderBook(true);
 }
 function tokenize(text){
-  const out=[]; const re=/([^\sA-Za-zÄÖÜäöüß]*)([A-Za-zÄÖÜäöüß]+)([^\sA-Za-zÄÖÜäöüß]*)|(\s+)|([^\s])/g; let m,wi=0;
+  const out=[]; const re=new RegExp("([^\\sA-Za-zÄÖÜäöüß]*)("+WORD_SRC+")([^\\sA-Za-zÄÖÜäöüß]*)|(\\s+)|([^\\s])","g"); let m,wi=0;
   while((m=re.exec(text))){
     if(m[2]) out.push(`<span class="nb">${esc(m[1])}<span class="w" data-act="word" data-w="${esc(m[2])}" data-i="${wi++}">${m[2]}</span>${esc(m[3])}</span>`);
     else if(m[4]) out.push(esc(m[4]).replace(/\n/g,"<br>"));
@@ -1022,16 +1033,18 @@ function tokenize(text){
   }
   return out.join("");
 }
+const bookLang = () => (B&&B.s.kind==="reim") ? "de" : P.sl;
 function renderBook(turn){
   const s=B.s, n=s.pages.length;
   if(B.p>=n){ startStoryQuiz(); return; }
-  const pg=s.pages[B.p], rh=s.kind==="reim", longT=pg.de.split("\n").length>4;
+  const pg=s.pages[B.p], rh=s.kind==="reim", BL=rh?"de":P.sl, main=BL==="en"?pg.en:pg.de, other=BL==="en"?pg.de:pg.en, longT=pg.de.split("\n").length>4;
   setMain(`
-  <div class="bar"><button class="back" data-act="leave">← ${rh?lbl("Reime","Rhymes"):lbl("Geschichten","Stories")}</button><div class="ttl">${esc(s.title)}</div><div class="pc">${B.p+1} / ${n}</div></div>
+  <div class="bar"><button class="back" data-act="leave">← ${rh?lbl("Reime","Rhymes"):lbl("Geschichten","Stories")}</button><div class="ttl">${esc(BL==="en"?s.en:s.title)}</div><div class="pc">${B.p+1} / ${n}</div></div>
+  ${rh?"":`<div class="seg">${["de","en"].map(l=>`<button class="${BL===l?"on":""}" data-act="sl" data-l="${l}">${l==="de"?"🇩🇪 Deutsch":"🇬🇧 English"}</button>`).join("")}</div>`}
   <div class="pagecard${turn?" turn":""}">
     ${sceneHTML(pg.scene)}
-    <div class="stext${longT?" long":""}" id="stext">${tokenize(fill(pg.de))}</div>
-    ${P.tr?`<div class="sen">${esc(fill(pg.en))}</div>`:""}
+    <div class="stext${longT?" long":""}" id="stext">${tokenize(fill(main))}</div>
+    ${P.tr?`<div class="sen">${esc(fill(other))}</div>`:""}
     <div class="wordbar" id="wb"></div>
   </div>
   <div class="ctl">
@@ -1040,8 +1053,9 @@ function renderBook(turn){
     <button class="nav" data-act="next" aria-label="Weiter">▶</button>
   </div>
   <div class="ctl2">
-    <button class="mini${B.auto?" on":""}" data-act="auto">${B.auto?"⏸ Stopp":"▶ "+(P.tr?"Ganze Geschichte / whole story":"Ganze Geschichte")}</button>
-    <button class="mini${P.tr?" on":""}" data-act="trtoggle">🇬🇧 ${P.tr?"an":"aus"}</button>
+    <button class="mini${B.auto?" on":""}" data-act="auto">${B.auto?"⏸ Stopp":"🌙 "+(P.tr?"Ganze Geschichte / whole story":"Ganze Geschichte")}</button>
+    <button class="mini${P.tr?" on":""}" data-act="trtoggle">${BL==="en"?"🇩🇪":"🇬🇧"} ${P.tr?"an":"aus"}</button>
+    ${rh?"":`<button class="mini${P.music?" on":""}" data-act="music">🎼 ${P.music?"an":"aus"}</button><button class="mini${P.slow?" on":""}" data-act="slow">🐢 ${lbl("ruhig","calm")}</button>`}
     ${pg.tune?`<button class="mini" data-act="readpage">🔊 ${lbl("Vorlesen","Read aloud")}</button><button class="mini${P.tempo===.75?" on":""}" data-act="tempo">🐢 ${lbl("langsam","slow")}</button>`:""}
   </div>
   ${rh&&!pg.tune?`<p class="fhint" style="text-align:center;margin:10px 0 0">🎵 ${lbl("Melodie kommt bald","Tune coming soon")}</p>`:""}
@@ -1049,6 +1063,44 @@ function renderBook(turn){
   if(B.auto) setTimeout(readPage,400);
 }
 function readPage(){ if(B.s.pages[B.p].tune) singPage(); else speakPage(); }
+/* ---- soft background music for story time (generated, no files needed) ---- */
+let MU=null;
+const PADS=[[48,55,64],[45,52,60],[41,48,57],[43,50,59]];   // C, Am, F, G (soft pads)
+const PENTA=[72,74,76,79,81];                                // gentle music-box notes
+const mf = m => 440*Math.pow(2,(m-69)/12);
+function musicChord(t,i){
+  if(!MU) return;
+  const chord=PADS[i%PADS.length];
+  chord.forEach(m=>{
+    const o=ac.createOscillator(), g=ac.createGain();
+    o.type="sine"; o.frequency.value=mf(m); o.connect(g); g.connect(MU.master);
+    g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(.5,t+2.4); g.gain.linearRampToValueAtTime(.0001,t+10.5);
+    o.start(t); o.stop(t+10.6); MU.nodes.push(o);
+  });
+  let k=ri(0,4);
+  [1,2.6,4.2,5.8].forEach(dt=>{
+    k=Math.max(0,Math.min(4,k+pick([-1,0,1,2,-2])));
+    const o=ac.createOscillator(), o2=ac.createOscillator(), g=ac.createGain(), tt=t+dt;
+    o.type="triangle"; o2.type="sine"; o.frequency.value=mf(PENTA[k]); o2.frequency.value=mf(PENTA[k])*2;
+    o.connect(g); o2.connect(g); g.connect(MU.master);
+    g.gain.setValueAtTime(.0001,tt); g.gain.exponentialRampToValueAtTime(.32,tt+.03); g.gain.exponentialRampToValueAtTime(.0001,tt+2.4);
+    o.start(tt); o2.start(tt); o.stop(tt+2.5); o2.stop(tt+2.5); MU.nodes.push(o,o2);
+  });
+}
+function startMusic(){
+  if(!P.music||MU||!(window.AudioContext||window.webkitAudioContext)) return;
+  try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==="suspended") ac.resume(); }catch(e){ return; }
+  const master=ac.createGain(); master.gain.setValueAtTime(.0001,ac.currentTime); master.connect(ac.destination);
+  master.gain.linearRampToValueAtTime(P.mvol||.06,ac.currentTime+3);
+  MU={master,nodes:[],i:0,timer:null};
+  const step=()=>{ if(!MU) return; musicChord(Math.max(ac.currentTime,MU.next||0)+.05,MU.i++); MU.next=Math.max(ac.currentTime,MU.next||0)+8; MU.timer=setTimeout(step,7000); };
+  step();
+}
+function stopMusic(){
+  if(!MU) return; const m=MU; MU=null; clearTimeout(m.timer);
+  try{ m.master.gain.cancelScheduledValues(ac.currentTime); m.master.gain.setValueAtTime(m.master.gain.value||.05,ac.currentTime); m.master.gain.linearRampToValueAtTime(.0001,ac.currentTime+1); }catch(e){}
+  setTimeout(()=>{ m.nodes.forEach(o=>{ try{ o.stop(); }catch(e){} }); try{ m.master.disconnect(); }catch(e){} },1300);
+}
 let singNodes=[];
 function stopSing(){ singNodes.forEach(o=>{ try{ o.stop(); }catch(e){} }); singNodes=[]; }
 const SEMI={c:0,d:2,e:4,f:5,g:7,a:9,b:11};
@@ -1093,13 +1145,15 @@ function singPage(){
     if(B&&B.auto) timers.push(setTimeout(()=>{ if(B&&B.auto) nextPage(); },800));
   },(lead+total*spb)*1000+300));
 }
+const storyRate = () => P.slow ? .62 : P.rate;
 function speakPage(){
-  const pg=B.s.pages[B.p], ws=[...document.querySelectorAll("#stext .w")];
-  say(fill(pg.de),{
+  const pg=B.s.pages[B.p], ws=[...document.querySelectorAll("#stext .w")], BL=bookLang();
+  say(fill(BL==="en"?pg.en:pg.de),{
+    lang:BL, rate:storyRate(), pitch:.97,
     onword:i=>ws.forEach((w,k)=>w.classList.toggle("on",k===i)),
     onend:()=>{
       ws.forEach(w=>w.classList.remove("on"));
-      if(B&&B.auto) timers.push(setTimeout(()=>{ if(B&&B.auto) nextPage(); },800));
+      if(B&&B.auto) timers.push(setTimeout(()=>{ if(B&&B.auto) nextPage(); },P.slow?2200:800));
     }
   });
 }
@@ -1115,12 +1169,15 @@ acts.tempo = () => { P.tempo=(P.tempo===.75)?1:.75; savePrefs(); renderBook(fals
 acts.next = () => { B.auto=false; stopSpeak(); nextPage(); };
 acts.prev = () => { B.auto=false; stopSpeak(); if(B.p>0){ B.p--; renderBook(true); } };
 acts.auto = () => { B.auto=!B.auto; if(B.auto){ renderBook(false); } else { stopSpeak(); renderBook(false); } };
+acts.sl = el => { P.sl=el.dataset.l; savePrefs(); stopSpeak(); if(B) B.auto=false; if(route.name==="book") renderBook(false); else render(); };
+acts.music = el => { P.music=!P.music; savePrefs(); if(P.music) startMusic(); else stopMusic(); el.classList.toggle("on",P.music); el.textContent="🎼 "+(P.music?"an":"aus"); };
+acts.slow = el => { P.slow=!P.slow; savePrefs(); el.classList.toggle("on",P.slow); };
 acts.trtoggle = () => { P.tr=!P.tr; savePrefs(); renderBook(false); };
 acts.word = el => {
   if(B) B.auto=false;
-  const w=el.dataset.w, en=DICT[w.toLowerCase()];
+  const w=el.dataset.w, BL=bookLang(), en=BL==="de"?DICT[w.toLowerCase()]:null;
   $("#wb").innerHTML=`<b>${esc(w)}</b>${en&&P.tr?` = ${esc(en)}`:""} 🔊`;
-  say(w); el.classList.add("on"); setTimeout(()=>el.classList.remove("on"),900);
+  say(w,{lang:BL}); el.classList.add("on"); setTimeout(()=>el.classList.remove("on"),900);
 };
 function storyWords(s){ return (s.words||[]).map(byDe).filter(Boolean); }
 function rhymeQuiz(s){
@@ -1147,11 +1204,13 @@ function startStoryQuiz(){
   runQuiz({
     key:"story-"+s.id, back:rh?"rhymes":"stories", backLabel:rh?"Reime":"Geschichten",
     gen:()=>rh?rhymeQuiz(s):s.quiz.map(q=>{
-      const ch=shuffle(q.choices.map((c,k)=>({c,ok:k===q.ok})));
+      const en=P.sl==="en", ch=shuffle(q.choices.map((c,k)=>({c,ok:k===q.ok})));
+      const lab=c=>en?(c[2]||(byDe(c[1])?byDe(c[1]).en:c[1])):c[1];
       return {
-        prompt:`<div class="pq">${esc(q.q)}${P.tr?`<small>${esc(q.en)}</small>`:""}</div>`, say:q.q,
-        choices:ch.map(x=>({html:`<span class="e">${x.c[0]}</span><span class="l">${esc(x.c[1])}</span>`,ok:x.ok})),
-        reveal:q.choices[q.ok][1]
+        lang:en?"en":"de",
+        prompt:`<div class="pq">${esc(en?q.en:q.q)}${P.tr?`<small>${esc(en?q.q:q.en)}</small>`:""}</div>`, say:en?q.en:q.q,
+        choices:ch.map(x=>({html:`<span class="e">${x.c[0]}</span><span class="l">${esc(lab(x.c))}</span>`,ok:x.ok})),
+        reveal:lab(q.choices[q.ok])
       };
     }),
     extra
@@ -1174,10 +1233,10 @@ function drawQ(){
   <div class="choices${q.choices.length===3&&q.threeCols?" three":""}">${q.choices.map((c,k)=>`<button class="ch ${c.cls||""}" data-act="choice" data-k="${k}">${c.html}</button>`).join("")}</div>
   <div class="fb" id="fb"></div>`);
   Q.tries=0; Q.locked=false;
-  if(q.say&&q.auto!==false) setTimeout(()=>{ if(Q&&route.name==="quiz") say(q.say); },300);
+  if(q.say&&q.auto!==false) setTimeout(()=>{ if(Q&&route.name==="quiz") say(q.say,{lang:q.lang}); },300);
 }
 function fb(t,c){ const f=$("#fb"); if(f){ f.textContent=t; f.className="fb "+(c||""); } }
-acts.qsay = () => { const q=Q.qs[Q.i]; if(q.say) say(q.say); };
+acts.qsay = () => { const q=Q.qs[Q.i]; if(q.say) say(q.say,{lang:q.lang}); };
 acts.quit = () => go(Q.o.back||"words");
 acts.choice = el => {
   if(!Q||Q.locked) return;
@@ -1186,17 +1245,17 @@ acts.choice = el => {
   if(c.ok){
     Q.locked=true; el.classList.add("ok");
     Q.res[Q.i]=Q.tries===0?"ok":"second"; if(Q.tries===0) Q.score++;
-    sfx("ok"); fb("✔ "+pick(PRAISE),"good");
-    if(q.reveal) say(q.reveal);
+    sfx("ok"); fb("✔ "+pick(q.lang==="en"?PRAISE_EN:PRAISE),"good");
+    if(q.reveal) say(q.reveal,{lang:q.lang});
     setTimeout(nextQ,q.reveal?1700:900);
   } else {
     Q.tries++; el.classList.add("bad"); el.disabled=true; sfx("bad");
     if(Q.tries>=2){
       Q.locked=true; Q.res[Q.i]="bad";
       q.choices.forEach((cc,kk)=>{ if(cc.ok) btns[kk].classList.add("ok"); });
-      if(q.reveal) say(q.reveal);
+      if(q.reveal) say(q.reveal,{lang:q.lang});
       fb("→ "+(q.reveal||""),"try"); setTimeout(nextQ,2000);
-    } else fb("Versuch es noch einmal!","try");
+    } else fb(q.lang==="en"?"Try again!":"Versuch es noch einmal!","try");
   }
 };
 function nextQ(){
@@ -1515,16 +1574,40 @@ function zcheck(){
 }
 
 /* ============ settings (for parents, English) ============ */
+function voiceOptions(prefix,saved){
+  const vs=hasTTS?speechSynthesis.getVoices().filter(v=>new RegExp("^"+prefix,"i").test(v.lang)):[];
+  return `<option value="">Automatic</option>`+vs.map(v=>`<option value="${esc(v.name)}"${v.name===saved?" selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("");
+}
 function vSettings(){
-  const de=voice?`German voice found: ${esc(voice.name)}`:(hasTTS?"No German voice found yet.":"This browser cannot read aloud.");
+  const de=voiceDe?`German voice: ${esc(voiceDe.name)}`:(hasTTS?"No German voice found yet.":"This browser cannot read aloud.");
+  const en=voiceEn?`English voice: ${esc(voiceEn.name)}`:(hasTTS?"No English voice found yet.":"");
   setMain(`<div class="bar"><button class="back" data-act="go" data-to="home">← Home</button><div class="ttl">⚙️ Settings</div></div>
-  <div class="set"><h3>Name</h3><input type="text" id="nameIn" value="${esc(P.name)}" maxlength="16" aria-label="Name"><p>Used in greetings and in the story “Der Regenbogen”.</p></div>
-  <div class="set"><h3>English hints</h3><div class="row"><button class="mini${P.tr?" on":""}" data-act="settr">On</button><button class="mini${!P.tr?" on":""}" data-act="settr" data-off="1">Off</button></div><p>Shows English translations under German texts. Turn off for full German.</p></div>
-  <div class="set"><h3>Reading speed</h3><div class="row">${[[.6,"Slow"],[.8,"Normal"],[1,"Fast"]].map(r=>`<button class="mini${P.rate===r[0]?" on":""}" data-act="rate" data-r="${r[0]}">${r[1]}</button>`).join("")}</div></div>
-  <div class="set"><h3>Voice</h3><p>${de}</p><div class="row"><button class="mini" data-act="testvoice">🔊 Test voice</button></div>
-  <p>No sound? On the tablet open Settings → System → Languages → Text-to-speech output, choose Google, and install German.</p></div>
+  <div class="set"><h3>Name</h3><input type="text" id="nameIn" value="${esc(P.name)}" maxlength="16" aria-label="Name"><p>Used in greetings and in some stories.</p></div>
+  <div class="set"><h3>Story language</h3><div class="row"><button class="mini${P.sl==="de"?" on":""}" data-act="sl" data-l="de">🇩🇪 Deutsch</button><button class="mini${P.sl==="en"?" on":""}" data-act="sl" data-l="en">🇬🇧 English</button></div><p>The stories are written in both languages. The narrator reads in the language you choose. You can also switch inside each story.</p></div>
+  <div class="set"><h3>Hints in the other language</h3><div class="row"><button class="mini${P.tr?" on":""}" data-act="settr">On</button><button class="mini${!P.tr?" on":""}" data-act="settr" data-off="1">Off</button></div><p>Shows the other language under each text. Turn off to read in one language only.</p></div>
+  <div class="set"><h3>Narration speed</h3><div class="row">${[[.6,"Slow"],[.8,"Normal"],[1,"Fast"]].map(r=>`<button class="mini${P.rate===r[0]?" on":""}" data-act="rate" data-r="${r[0]}">${r[1]}</button>`).join("")}</div></div>
+  <div class="set"><h3>Story time</h3>
+    <div class="row"><button class="mini${P.slow?" on":""}" data-act="setslow" data-v="1">🐢 Calm, slow narration</button><button class="mini${!P.slow?" on":""}" data-act="setslow" data-v="0">Normal speed</button></div>
+    <p>Calm mode reads slowly and waits a little between pages.</p>
+    <div class="row" style="margin-top:8px"><button class="mini${P.music?" on":""}" data-act="setmusic" data-v="1">🎼 Soft background music</button><button class="mini${!P.music?" on":""}" data-act="setmusic" data-v="0">No music</button></div>
+    <div class="row" style="margin-top:8px">${[[.035,"Quiet"],[.06,"Medium"],[.1,"Louder"]].map(r=>`<button class="mini${P.mvol===r[0]?" on":""}" data-act="setvol" data-v="${r[0]}">${r[1]}</button>`).join("")}</div>
+    <p>The music is a gentle lullaby-style background that plays while a story is open.</p></div>
+  <div class="set"><h3>Narrator voices</h3>
+    <p>${de}</p><select id="vdeSel" aria-label="German voice">${voiceOptions("de",P.vde)}</select>
+    <div class="row" style="margin-top:8px"><button class="mini" data-act="testvoice">🔊 Test German</button></div>
+    <p style="margin-top:12px">${en}</p><select id="venSel" aria-label="English voice">${voiceOptions("en",P.ven)}</select>
+    <div class="row" style="margin-top:8px"><button class="mini" data-act="testen">🔊 Test English</button></div>
+    <p>Pick the voice you like best. Voices come from the tablet. No sound or only one voice? Open Settings → System → Languages → Text-to-speech output, choose Google, and install German and English voices.</p></div>
   <div class="set"><h3>Progress</h3><p>Stars and practised words are saved on this device.</p><div class="row"><button class="mini" data-act="reset">Reset progress</button></div></div>`);
 }
+main.addEventListener("change",e=>{
+  if(e.target.id==="vdeSel"){ P.vde=e.target.value; savePrefs(); loadVoice(); }
+  if(e.target.id==="venSel"){ P.ven=e.target.value; savePrefs(); loadVoice(); }
+});
+acts.setslow = el => { P.slow=el.dataset.v==="1"; savePrefs(); render(); };
+acts.setmusic = el => { P.music=el.dataset.v==="1"; savePrefs(); if(!P.music) stopMusic(); render(); };
+acts.setvol = el => { P.mvol=parseFloat(el.dataset.v); savePrefs(); render(); };
+acts.testen = () => say("Hello "+(P.name||"Juan")+"! I am your storyteller.",{lang:"en"});
 main.addEventListener("input",e=>{ if(e.target.id==="nameIn"){ P.name=e.target.value.slice(0,16); savePrefs(); } });
 acts.settr = el => { P.tr=!el.dataset.off; savePrefs(); render(); };
 acts.rate = el => { P.rate=parseFloat(el.dataset.r); savePrefs(); render(); };
